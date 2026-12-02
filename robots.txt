@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xn--zeytinykama-5zb.com/sitemap.xml
