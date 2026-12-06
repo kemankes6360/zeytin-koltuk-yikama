@@ -9,8 +9,8 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://xn--zeytinykama-5zb.com/">
 
-  <!-- SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2316A34A'/%3E%3Cstop offset='100%25' stop-color='%230284C7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-weight='900' font-size='38'%3EZ%3C/text%3E%3C/svg%3E">
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="logo-ikon.jpg">
 
   <!-- Open Graph / WhatsApp & Facebook Preview -->
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="ZEYTİN Koltuk & Araç Koltuk Yıkama">
   <meta property="og:title" content="ZEYTİN Koltuk & Araç Koltuk Yıkama | Kapınızda Mobil Hizmet">
   <meta property="og:description" content="Gebze, Darıca, Çayırova, Beylikbağı, Şekerpınar ve Bayramoğlu'nda kapınıza gelen mobil ekibimizle yerinde ev koltuk takımı, araç koltuğu ve yatak yıkama.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80">
+  <meta property="og:image" content="https://xn--zeytinykama-5zb.com/logo-tam.jpg">
 
   <!-- Google LocalBusiness SEO Schema -->
   <script type="application/ld+json">
@@ -28,7 +28,8 @@
     "@type": "LocalBusiness",
     "name": "ZEYTİN Koltuk & Araç Koltuk Yıkama",
     "url": "https://xn--zeytinykama-5zb.com",
-    "image": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80",
+    "logo": "https://xn--zeytinykama-5zb.com/logo-tam.jpg",
+    "image": "https://xn--zeytinykama-5zb.com/logo-tam.jpg",
     "description": "Kocaeli Gebze, Darıca, Çayırova, Beylikbağı, Şekerpınar ve Bayramoğlu bölgelerinde mobil araçla yerinde ev koltuk takımı, L koltuk, araç koltuğu, yatak ve sandalye yıkama hizmetleri.",
     "telephone": "+905337947725",
     "priceRange": "₺₺",
@@ -74,7 +75,7 @@
   </script>
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -83,24 +84,20 @@
       theme: {
         extend: {
           colors: {
-            'brand-primary': '#071E3D',
-            'brand-blue': '#0284C7',
-            'brand-cyan': '#38BDF8',
-            'brand-accent': '#16A34A',
+            'brand-dark': '#1E293B',
             'brand-olive': '#4D7C0F',
-            'brand-gold': '#EAB308',
-            'brand-bg': '#F4F8FB',
-            'brand-text': '#0F172A',
-            'brand-surface': '#FFFFFF',
+            'brand-olive-dark': '#3F6212',
+            'brand-blue': '#0284C7',
+            'brand-bg': '#FFFFFF',
+            'brand-soft': '#F8FAFC',
           },
           fontFamily: {
             'heading': ['Plus Jakarta Sans', 'sans-serif'],
-            'drama': ['Playfair Display', 'serif'],
             'mono': ['IBM Plex Mono', 'monospace'],
             'body': ['Outfit', 'sans-serif'],
           },
           borderRadius: {
-            'card': '2rem',
+            'card': '1.75rem',
             'pill': '3rem',
           }
         }
@@ -116,89 +113,18 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    :root {
-      --brand-primary: #071E3D;
-      --brand-accent: #0284C7;
-      --brand-green: #16A34A;
-      --brand-surface: #FFFFFF;
-    }
-
     body {
-      background-color: #F4F8FB;
-      color: #0F172A;
+      background-color: #FFFFFF;
+      color: #1E293B;
       font-family: 'Outfit', sans-serif;
       overflow-x: hidden;
     }
 
-    .noise-overlay {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.04;
-    }
-    .noise-overlay svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .navbar-transparent {
-      background: rgba(7, 30, 61, 0.58);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-    }
-    .navbar-scrolled {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(2, 132, 199, 0.2);
-      box-shadow: 0 10px 35px rgba(7, 30, 61, 0.08);
-      color: #0F172A;
-    }
-
-    .feature-card {
-      background: var(--brand-surface);
-      border: 1px solid rgba(2, 132, 199, 0.14);
-      border-radius: 2rem;
-      padding: 2rem;
-      box-shadow: 0 8px 30px rgba(7, 30, 61, 0.04);
-      overflow: hidden;
-      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease;
-    }
-
-    @media (hover: hover) {
-      .feature-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 40px rgba(2, 132, 199, 0.12);
-      }
-      .magnetic-btn:hover {
-        transform: scale(1.03);
-      }
-      .magnetic-btn:hover .hover-slide {
-        transform: translateX(0);
-      }
-    }
-
-    .magnetic-btn {
-      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease;
-    }
-
-    #whatsapp-float {
-      animation: wp-pulse 2s infinite;
-    }
-    @keyframes wp-pulse {
-      0%, 100% { box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35); }
-      50% { box-shadow: 0 6px 32px rgba(37, 211, 102, 0.7); }
-    }
-
     .service-chip.selected {
-      background-color: #0284C7;
+      background-color: #4D7C0F;
       color: #FFFFFF;
-      border-color: #0284C7;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+      border-color: #4D7C0F;
+      box-shadow: 0 4px 14px rgba(77, 124, 15, 0.22);
     }
 
     /* Before / After Comparison Slider */
@@ -220,121 +146,88 @@
       left: 50%;
       width: 3px;
       background: #FFFFFF;
-      box-shadow: 0 0 12px rgba(0,0,0,0.5);
+      box-shadow: 0 0 10px rgba(15, 23, 42, 0.35);
       cursor: ew-resize;
+    }
+
+    #whatsapp-float {
+      animation: wp-pulse 2.2s infinite;
+    }
+    @keyframes wp-pulse {
+      0%, 100% { box-shadow: 0 4px 16px rgba(37, 211, 102, 0.28); }
+      50% { box-shadow: 0 6px 26px rgba(37, 211, 102, 0.55); }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-brand-blue selection:text-white pb-20 md:pb-0">
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-olive selection:text-white pb-20 md:pb-0">
 
-  <!-- Noise Overlay -->
-  <div class="noise-overlay">
-    <svg width="100%" height="100%">
-      <filter id="noise">
-        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
-      </filter>
-      <rect width="100%" height="100%" filter="url(#noise)" opacity="0.5"/>
-    </svg>
-  </div>
-
-  <!-- Top Announcement Bar -->
-  <div class="bg-brand-primary text-white text-xs py-2 px-4 border-b border-white/10 relative z-40">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 font-mono">
-        <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
-        <span>MOBİL KOLTUK YIKAMA ARACIMIZ SAHADA: <strong>Gebze • Darıca • Çayırova • Beylikbağı • Şekerpınar • Bayramoğlu</strong></span>
-      </div>
-      <div class="hidden sm:flex items-center gap-4 font-mono">
-        <a href="tel:+905337947725" class="hover:text-brand-gold transition-colors">📞 Emrullah Daşdemir: 0533 794 77 25</a>
-        <span>|</span>
-        <a href="tel:+905384104324" class="hover:text-brand-cyan transition-colors">📞 Mustafa Karaviran: 0538 410 43 24</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Floating Navbar -->
-  <nav id="navbar" class="fixed top-10 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-6xl rounded-pill navbar-transparent transition-all duration-300">
-    <div class="flex items-center justify-between px-5 md:px-7 py-3">
-      <!-- Brand -->
-      <a href="#" class="flex items-center gap-2.5 font-heading font-extrabold text-lg md:text-xl tracking-tight">
-        <span class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-accent via-emerald-500 to-brand-cyan flex items-center justify-center text-white shadow-md font-extrabold text-lg">
-          Z
-        </span>
+  <!-- Clean Sticky White Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-2xl overflow-hidden bg-white border border-slate-100 flex items-center justify-center shrink-0">
+          <img src="logo-ikon.jpg" alt="Zeytin Koltuk Yıkama Logosu" class="w-full h-full object-cover scale-[1.55]" />
+        </div>
         <div>
-          <span class="tracking-wider">ZEYTİN</span>
-          <span class="block text-[10px] font-mono uppercase tracking-widest opacity-85">Koltuk & Araç Koltuk Yıkama</span>
+          <span class="font-heading font-extrabold text-xl tracking-tight text-brand-dark block leading-none">ZEYTİN</span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-brand-olive font-semibold mt-0.5 block">Koltuk Yıkama</span>
         </div>
       </a>
 
-      <!-- Nav links -->
-      <div class="hidden lg:flex items-center gap-6 text-sm font-heading font-semibold">
-        <a href="#hizmetler" class="hover:-translate-y-0.5 transition-transform">Koltuk Hizmetleri</a>
-        <a href="#oncesi-sonrasi" class="hover:-translate-y-0.5 transition-transform">Öncesi / Sonrası</a>
-        <a href="#paketler" class="hover:-translate-y-0.5 transition-transform">Neler Yıkıyoruz?</a>
-        <a href="#yorumlar" class="hover:-translate-y-0.5 transition-transform">Yorumlar</a>
-        <a href="#sss" class="hover:-translate-y-0.5 transition-transform">S.S.S.</a>
-      </div>
+      <!-- Minimal Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-heading font-semibold text-slate-600">
+        <a href="#hizmetler" class="hover:text-brand-olive transition-colors">Hizmetlerimiz</a>
+        <a href="#oncesi-sonrasi" class="hover:text-brand-olive transition-colors">Öncesi / Sonrası</a>
+        <a href="#nasil-calisir" class="hover:text-brand-olive transition-colors">Nasıl Çalışır?</a>
+        <a href="#sss" class="hover:text-brand-olive transition-colors">S.S.S.</a>
+      </nav>
 
-      <!-- CTA button -->
-      <div class="flex items-center gap-2">
-        <a href="tel:+905337947725" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono font-bold px-3.5 py-2.5 rounded-pill bg-brand-gold text-brand-primary hover:scale-105 transition-transform">
-          <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+      <!-- Clean Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <a href="tel:+905337947725" class="hidden sm:inline-flex items-center gap-2 text-xs font-mono font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 px-4 py-2.5 rounded-pill transition-colors">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-blue"></i>
           0533 794 77 25
         </a>
-        <a href="#randevu" class="magnetic-btn relative overflow-hidden bg-brand-accent text-white px-5 py-2.5 rounded-pill font-heading font-bold text-xs md:text-sm shadow-md">
-          <span class="relative z-10 flex items-center gap-1.5">
-            <i data-lucide="message-circle" class="w-4 h-4"></i>
-            WhatsApp Randevu
-          </span>
-          <span class="hover-slide absolute inset-0 bg-white/20 -translate-x-full transition-transform duration-500"></span>
+        <a href="#randevu" class="bg-brand-olive hover:bg-brand-olive-dark text-white px-5 py-2.5 rounded-pill font-heading font-bold text-xs md:text-sm transition-all shadow-sm flex items-center gap-1.5">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Randevu Al
         </a>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- Hero Section -->
-  <section id="hero" class="relative min-h-[92vh] flex items-center pb-16 pt-32 md:pt-36 px-6 md:px-12 overflow-hidden">
-    <!-- Background Image & Overlays -->
-    <div class="absolute inset-0 z-0">
-      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=80" alt="Zeytin Yerinde Koltuk ve Araç Koltuk Yıkama" class="w-full h-full object-cover object-center scale-105" />
-      <div class="absolute inset-0 bg-gradient-to-r from-brand-primary via-brand-primary/90 to-brand-primary/70"></div>
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(22,163,74,0.25),transparent_55%)]"></div>
-    </div>
-
-    <div class="relative z-10 max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 text-white">
-        <!-- Region Pill -->
-        <div class="hero-badge inline-flex flex-wrap items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-pill text-xs font-mono text-green-300 mb-6">
-          <span class="w-2.5 h-2.5 rounded-full bg-brand-accent animate-pulse"></span>
-          <span>YERİNDE KOLTUK YIKAMA: GEBZE • DARICA • ÇAYIROVA • BEYLİKBAĞI • ŞEKERPINAR • BAYRAMOĞLU</span>
+  <!-- Minimalist Pure White Hero Section -->
+  <section id="hero" class="bg-white pt-10 pb-16 md:pt-16 md:pb-24 px-5 md:px-8">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Column -->
+      <div class="lg:col-span-7 hero-fade">
+        <!-- Service Area Pill -->
+        <div class="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 text-slate-700 px-4 py-1.5 rounded-pill text-xs font-mono mb-6">
+          <span class="w-2 h-2 rounded-full bg-brand-olive"></span>
+          <span>Gebze • Darıca • Çayırova • Beylikbağı • Şekerpınar • Bayramoğlu</span>
         </div>
 
-        <!-- Headline -->
-        <h1 class="hero-line-1 font-heading font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight leading-tight text-white">
+        <!-- Clean Bold Headline -->
+        <h1 class="font-heading font-extrabold text-4xl sm:text-5xl md:text-6xl text-brand-dark tracking-tight leading-[1.12]">
           Ev & Araç Koltuklarınızda
+          <span class="text-brand-olive block mt-1">Yerinde Koltuk Yıkama.</span>
         </h1>
-        <p class="hero-line-2 font-drama italic text-5xl sm:text-6xl md:text-7xl text-brand-cyan mt-1 leading-none">
-          Yerinde Koltuk Yıkama.
+
+        <p class="font-body text-base md:text-lg text-slate-600 max-w-xl mt-5 leading-relaxed">
+          Eşya taşıma veya oto kuaförde sıra bekleme derdi yok. Tam donanımlı mobil yıkama aracımızla kapınıza geliyor; ev koltuk takımı, L koltuk, yatak ve araç koltuklarınızı derinlemesine temizliyoruz.
         </p>
 
-        <!-- Subtext -->
-        <p class="hero-subtitle font-body text-base md:text-lg text-white/85 max-w-2xl mt-6 leading-relaxed">
-          Koltuklarınızı veya aracınızı bir yere götürmenize gerek yok! Tam donanımlı <strong>ZEYTİN Mobil Koltuk Yıkama</strong> aracımızla kapınıza geliyor; ev koltuk takımı, L koltuk, berjer, yatak ve araç koltuklarınızı sanayi tipi yüksek vakumlu makinelerle ilk günkü temizliğine kavuşturuyoruz.
-        </p>
-
-        <!-- Dual Master Contact Cards -->
-        <div class="hero-cta grid sm:grid-cols-2 gap-3.5 mt-8 max-w-xl">
-          <!-- Emrullah Daşdemir -->
-          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-brand-gold font-semibold">1. İLETİŞİM HATTI</span>
-              <span class="w-2 h-2 rounded-full bg-green-400"></span>
-            </div>
-            <p class="font-heading font-bold text-base text-white">Emrullah DAŞDEMİR</p>
-            <p class="font-mono font-bold text-lg text-brand-gold mb-3">0533 794 77 25</p>
+        <!-- Clean White Dual Contact Cards -->
+        <div class="grid sm:grid-cols-2 gap-3.5 mt-8 max-w-xl">
+          <!-- Line 1 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:border-brand-olive/50 transition-colors">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 font-semibold">1. İLETİŞİM HATTI</span>
+            <p class="font-heading font-bold text-base text-brand-dark mt-0.5">Emrullah DAŞDEMİR</p>
+            <p class="font-mono font-bold text-lg text-brand-olive mb-3">0533 794 77 25</p>
             <div class="grid grid-cols-2 gap-2">
-              <a href="tel:+905337947725" class="bg-white/15 hover:bg-white/25 text-white py-2 px-3 rounded-xl font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
-                <i data-lucide="phone-call" class="w-3.5 h-3.5"></i> Hemen Ara
+              <a href="tel:+905337947725" class="bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 py-2 px-3 rounded-xl font-heading font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                <i data-lucide="phone-call" class="w-3.5 h-3.5 text-brand-blue"></i> Ara
               </a>
               <a href="https://wa.me/905337947725?text=Merhaba%20Emrullah%20Usta%20(ZEYT%C4%B0N%20Koltuk%20Y%C4%B1kama)%2C%20yerinde%20koltuk%20y%C4%B1kama%20i%C3%A7in%20fiyat%20ve%20randevu%20almak%20istiyorum." target="_blank" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white py-2 px-3 rounded-xl font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
@@ -342,17 +235,14 @@
             </div>
           </div>
 
-          <!-- Mustafa Karaviran -->
-          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-brand-cyan font-semibold">2. İLETİŞİM HATTI</span>
-              <span class="w-2 h-2 rounded-full bg-green-400"></span>
-            </div>
-            <p class="font-heading font-bold text-base text-white">Mustafa KARAVİRAN</p>
-            <p class="font-mono font-bold text-lg text-brand-cyan mb-3">0538 410 43 24</p>
+          <!-- Line 2 -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:border-brand-blue/50 transition-colors">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 font-semibold">2. İLETİŞİM HATTI</span>
+            <p class="font-heading font-bold text-base text-brand-dark mt-0.5">Mustafa KARAVİRAN</p>
+            <p class="font-mono font-bold text-lg text-brand-blue mb-3">0538 410 43 24</p>
             <div class="grid grid-cols-2 gap-2">
-              <a href="tel:+905384104324" class="bg-white/15 hover:bg-white/25 text-white py-2 px-3 rounded-xl font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
-                <i data-lucide="phone-call" class="w-3.5 h-3.5"></i> Hemen Ara
+              <a href="tel:+905384104324" class="bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 py-2 px-3 rounded-xl font-heading font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                <i data-lucide="phone-call" class="w-3.5 h-3.5 text-brand-blue"></i> Ara
               </a>
               <a href="https://wa.me/905384104324?text=Merhaba%20Mustafa%20Usta%20(ZEYT%C4%B0N%20Koltuk%20Y%C4%B1kama)%2C%20yerinde%20koltuk%20y%C4%B1kama%20i%C3%A7in%20fiyat%20ve%20randevu%20almak%20istiyorum." target="_blank" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white py-2 px-3 rounded-xl font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
@@ -361,79 +251,24 @@
           </div>
         </div>
 
-        <!-- Stats Row -->
-        <div class="hero-stats grid grid-cols-3 gap-6 max-w-lg mt-10 pt-6 border-t border-white/15">
-          <div>
-            <span class="font-mono text-2xl md:text-3xl font-bold text-brand-cyan">%100</span>
-            <span class="block text-xs font-mono uppercase tracking-wider text-white/70 mt-0.5">Yerinde Koltuk Yıkama</span>
-          </div>
-          <div>
-            <span class="font-mono text-2xl md:text-3xl font-bold text-brand-gold">2-4 Saat</span>
-            <span class="block text-xs font-mono uppercase tracking-wider text-white/70 mt-0.5">Hızlı Kuruma</span>
-          </div>
-          <div>
-            <span class="font-mono text-2xl md:text-3xl font-bold text-green-400">7 Gün</span>
-            <span class="block text-xs font-mono uppercase tracking-wider text-white/70 mt-0.5">Aynı Gün Servis</span>
-          </div>
+        <!-- Subtle Key Facts -->
+        <div class="flex flex-wrap items-center gap-6 mt-8 pt-6 border-t border-slate-100 text-xs font-mono text-slate-500">
+          <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-olive"></i> Yerinde Mobil Hizmet</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue"></i> 2-4 Saatte Hızlı Kuruma</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-olive"></i> Bitkisel Antibakteriyel Şampuan</span>
         </div>
       </div>
 
-      <!-- ZEYTİN Brand Visual Card on Right -->
-      <div class="lg:col-span-5">
-        <div class="bg-white/10 backdrop-blur-xl border border-white/25 rounded-card p-5 shadow-2xl">
-          <!-- Custom Split Showcase Card -->
-          <div class="rounded-2xl overflow-hidden border border-white/20 bg-gradient-to-br from-[#0B2D59] via-[#0E3F78] to-[#082247] p-5 text-white shadow-lg">
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center gap-2.5">
-                <span class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-accent to-emerald-400 flex items-center justify-center shadow-lg">
-                  <i data-lucide="leaf" class="w-6 h-6 text-white"></i>
-                </span>
-                <div>
-                  <span class="font-heading font-extrabold text-2xl tracking-wider leading-none block">ZEYTİN</span>
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-brand-cyan">Koltuk & Araç Koltuk Yıkama</span>
-                </div>
-              </div>
-              <span class="bg-green-500/20 text-green-300 border border-green-400/30 text-[11px] font-mono px-2.5 py-1 rounded-full">Mobil Ekip</span>
-            </div>
-
-            <!-- Two Photos Side by Side: Sofa + Car Seat -->
-            <div class="grid grid-cols-2 gap-2.5 mb-4">
-              <div class="relative h-36 rounded-xl overflow-hidden border border-white/15">
-                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Ev Koltuk Takımı Yıkama" class="w-full h-full object-cover" />
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-primary/95 to-transparent p-2">
-                  <span class="font-heading font-bold text-xs text-white block">Ev Koltuk Takımı</span>
-                  <span class="font-mono text-[10px] text-brand-cyan">L Koltuk • Berjer • Yatak</span>
-                </div>
-              </div>
-              <div class="relative h-36 rounded-xl overflow-hidden border border-white/15">
-                <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&q=80" alt="Araç Koltuk Yıkama" class="w-full h-full object-cover" />
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-primary/95 to-transparent p-2">
-                  <span class="font-heading font-bold text-xs text-white block">Araç Koltuk Yıkama</span>
-                  <span class="font-mono text-[10px] text-brand-gold">Binek • Ticari • Galeri</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="bg-white/10 rounded-xl p-3 border border-white/10 text-xs text-white/85 flex items-center justify-between gap-2">
-              <span class="flex items-center gap-1.5 font-medium"><i data-lucide="sparkles" class="w-4 h-4 text-brand-gold shrink-0"></i> Bitkisel Antibakteriyel Şampuan</span>
-              <span class="font-mono text-[10px] text-green-300 shrink-0">Leke Garantisi</span>
-            </div>
-          </div>
-
-          <div class="mt-4 bg-brand-primary/85 rounded-2xl p-4 border border-white/10 text-white">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-heading font-bold text-sm flex items-center gap-2">
-                <i data-lucide="truck" class="w-4 h-4 text-brand-cyan"></i>
-                Koltuklarınız İçin Kapınızdayız
-              </span>
-              <span class="text-[11px] font-mono text-brand-gold">Aynı Gün Randevu</span>
-            </div>
-            <p class="text-xs text-white/75 leading-relaxed">
-              Koltuğunuzun veya aracınızın fotoğrafını WhatsApp'tan gönderin, 2 dakikada net fiyat verelim.
-            </p>
-            <a href="#randevu" class="mt-3 w-full bg-brand-accent hover:bg-green-500 text-white font-heading font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-colors shadow">
-              <span>30 Saniyede Koltuk Yıkama Fiyatı Al</span>
-              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+      <!-- Right Column: Clean White Brand Logo Showcase -->
+      <div class="lg:col-span-5 hero-fade">
+        <div class="bg-white border border-slate-200 rounded-card p-6 md:p-8 shadow-sm text-center">
+          <img src="logo-tam.jpg" alt="ZEYTİN Koltuk Yıkama Resmi Logosu" class="w-60 sm:w-72 h-auto mx-auto rounded-2xl" />
+          <div class="mt-5 pt-5 border-t border-slate-100">
+            <p class="font-heading font-bold text-sm text-brand-dark">Fotoğraf Gönderin, Hemen Net Fiyat Verelim</p>
+            <p class="font-body text-xs text-slate-500 mt-1">Haftanın 7 günü, ücretsiz mobil servis bölgelerimizde kapınızdayız.</p>
+            <a href="#randevu" class="mt-4 w-full bg-brand-dark hover:bg-brand-olive text-white font-heading font-bold text-xs py-3 px-5 rounded-xl inline-flex items-center justify-center gap-2 transition-colors">
+              <span>30 Saniyede WhatsApp Fiyat & Randevu Formu</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
             </a>
           </div>
         </div>
@@ -441,179 +276,121 @@
     </div>
   </section>
 
-  <!-- Service Regions Strip -->
-  <section id="bolgeler" class="py-8 bg-white border-y border-brand-text/10 shadow-sm">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-brand-accent/10 text-brand-accent flex items-center justify-center">
-            <i data-lucide="map-pinned" class="w-5 h-5"></i>
-          </div>
+  <!-- Minimalist Services Section -->
+  <section id="hizmetler" class="py-16 md:py-20 px-5 md:px-8 bg-brand-soft border-y border-slate-100">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-brand-olive font-semibold">HİZMETLERİMİZ</span>
+        <h2 class="font-heading font-extrabold text-3xl md:text-4xl text-brand-dark mt-2">
+          Koltuk & Döşeme Temizliğinde Profesyonel Çözüm
+        </h2>
+        <p class="font-body text-slate-600 mt-2.5">
+          Kumaş dokusuna zarar vermeyen bitkisel şampuanlar ve yüksek vakumlu sanayi tipi makinelerle yerinde hizmet veriyoruz.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service 1: Ev Koltuk -->
+        <div class="bg-white rounded-card p-5 border border-slate-200 flex flex-col justify-between hover:shadow-md transition-shadow">
           <div>
-            <p class="font-heading font-extrabold text-sm text-brand-primary">ÜCRETSİZ MOBİL SERVİS BÖLGELERİMİZ</p>
-            <p class="font-mono text-[11px] text-brand-text/60">Ekstra yol ücreti olmadan evinize ve aracınızın yanına geliyoruz</p>
+            <div class="h-44 rounded-2xl overflow-hidden mb-4">
+              <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80" alt="Ev Koltuk Takımı Yıkama" class="w-full h-full object-cover" />
+            </div>
+            <span class="inline-block text-[11px] font-mono font-semibold text-brand-olive bg-lime-50 border border-lime-200 px-2.5 py-0.5 rounded-full mb-2">Ana Hizmet</span>
+            <h3 class="font-heading font-bold text-lg text-brand-dark mb-2">Ev Koltuk & L Koltuk</h3>
+            <p class="font-body text-sm text-slate-600 mb-4">
+              3+3+1+1 koltuk takımları, L/köşe koltuk, çekyat, berjer ve yemek masası sandalyeleri yerinde derinlemesine yıkanır.
+            </p>
           </div>
+          <a href="#randevu" onclick="preselectService('Ev Koltuk Takımı Yıkama')" class="text-xs font-heading font-bold text-brand-olive hover:text-brand-dark flex items-center justify-between pt-3 border-t border-slate-100">
+            <span>Fiyat & Randevu Al</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
         </div>
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <span class="bg-brand-bg border border-brand-blue/20 rounded-full py-2 px-4 font-heading font-bold text-xs text-brand-primary flex items-center gap-1.5">
-            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-accent"></i> Gebze
-          </span>
-          <span class="bg-brand-bg border border-brand-blue/20 rounded-full py-2 px-4 font-heading font-bold text-xs text-brand-primary flex items-center gap-1.5">
-            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-accent"></i> Darıca
-          </span>
-          <span class="bg-brand-bg border border-brand-blue/20 rounded-full py-2 px-4 font-heading font-bold text-xs text-brand-primary flex items-center gap-1.5">
-            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-accent"></i> Çayırova
-          </span>
-          <span class="bg-brand-bg border border-brand-blue/20 rounded-full py-2 px-4 font-heading font-bold text-xs text-brand-primary flex items-center gap-1.5">
-            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-accent"></i> Beylikbağı
-          </span>
-          <span class="bg-brand-bg border border-brand-blue/20 rounded-full py-2 px-4 font-heading font-bold text-xs text-brand-primary flex items-center gap-1.5">
-            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-accent"></i> Şekerpınar
-          </span>
-          <span class="bg-brand-bg border border-brand-blue/20 rounded-full py-2 px-4 font-heading font-bold text-xs text-brand-primary flex items-center gap-1.5">
-            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-accent"></i> Bayramoğlu
-          </span>
+
+        <!-- Service 2: Araç Koltuk -->
+        <div class="bg-white rounded-card p-5 border border-slate-200 flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <div class="h-44 rounded-2xl overflow-hidden mb-4">
+              <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=800&q=80" alt="Araç Koltuk Yıkama" class="w-full h-full object-cover" />
+            </div>
+            <span class="inline-block text-[11px] font-mono font-semibold text-brand-blue bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full mb-2">Kapınızda Hizmet</span>
+            <h3 class="font-heading font-bold text-lg text-brand-dark mb-2">Araç Koltuk Yıkama</h3>
+            <p class="font-body text-sm text-slate-600 mb-4">
+              Evinizin önünde veya iş yeri otoparkınızda binek araç, SUV, ticari araç ve minibüs koltuklarını koku ve lekelerden arındırıyoruz.
+            </p>
+          </div>
+          <a href="#randevu" onclick="preselectService('Araç Koltuk Yıkama')" class="text-xs font-heading font-bold text-brand-blue hover:text-brand-dark flex items-center justify-between pt-3 border-t border-slate-100">
+            <span>Araç Fiyatı Al</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Service 3: Yatak & Sandalye -->
+        <div class="bg-white rounded-card p-5 border border-slate-200 flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <div class="h-44 rounded-2xl overflow-hidden mb-4">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=80" alt="Yatak Baza ve Sandalye Yıkama" class="w-full h-full object-cover" />
+            </div>
+            <span class="inline-block text-[11px] font-mono font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full mb-2">Antibakteriyel</span>
+            <h3 class="font-heading font-bold text-lg text-brand-dark mb-2">Yatak, Baza & Halı</h3>
+            <p class="font-body text-sm text-slate-600 mb-4">
+              Tek/çift kişilik yatak, baza başlığı, puf, çocuk oto koltuğu ve talebiniz halinde yerinde halı yıkama hizmeti.
+            </p>
+          </div>
+          <a href="#randevu" onclick="preselectService('Yatak / Baza / Sandalye Yıkama')" class="text-xs font-heading font-bold text-brand-olive hover:text-brand-dark flex items-center justify-between pt-3 border-t border-slate-100">
+            <span>Fiyat & Randevu Al</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Service 4: Esnaf / Kurumsal -->
+        <div class="bg-white rounded-card p-5 border border-slate-200 flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <div class="h-44 rounded-2xl overflow-hidden mb-4">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Esnaf ve Kurumsal Koltuk Yıkama" class="w-full h-full object-cover" />
+            </div>
+            <span class="inline-block text-[11px] font-mono font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full mb-2">Esnafa Özel</span>
+            <h3 class="font-heading font-bold text-lg text-brand-dark mb-2">Kafe, Ofis & Galeri</h3>
+            <p class="font-body text-sm text-slate-600 mb-4">
+              Oto galeriler, rent a car, kafeler, restoranlar, ofisler ve oteller için mesai saatlerinize uygun toplu yıkama.
+            </p>
+          </div>
+          <a href="#randevu" onclick="preselectService('Esnaf / Galeri / Kafe Toplu Koltuk Yıkama')" class="text-xs font-heading font-bold text-brand-blue hover:text-brand-dark flex items-center justify-between pt-3 border-t border-slate-100">
+            <span>Esnaf Teklifi Al</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4 Main Services Grid (Koltuk Yıkama Front & Center) -->
-  <section id="hizmetler" class="py-20 px-6 max-w-6xl mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14">
-      <div>
-        <span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-semibold">UZMANLIK ALANIMIZ: KOLTUK YIKAMA</span>
-        <h2 class="font-heading font-extrabold text-3xl md:text-5xl text-brand-primary mt-2">
-          Evden Araca, <span class="font-drama italic font-normal text-brand-blue">Kusursuz Koltuk Temizliği.</span>
-        </h2>
-      </div>
-      <p class="font-body text-brand-text/70 max-w-md mt-4 md:mt-0">
-        Sadece koltuk ve döşeme hijyenine odaklanıyoruz. Kendi tam donanımlı aracımızla kapınıza gelip koltuklarınızı gözünüzün önünde derinlemesine yıkıyoruz.
-      </p>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Service 1 (Primary Highlight: Ev Koltuk) -->
-      <div class="bg-white rounded-card p-6 border-2 border-brand-blue/40 shadow-md flex flex-col justify-between hover:shadow-xl transition-all relative">
-        <span class="absolute -top-3 right-5 bg-brand-blue text-white text-[10px] font-mono font-bold px-3 py-1 rounded-full shadow">ANA HİZMETİMİZ</span>
-        <div>
-          <div class="h-48 rounded-2xl overflow-hidden mb-5 relative">
-            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80" alt="Ev Koltuk Takımı Yıkama" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 bg-brand-primary/85 backdrop-blur-md text-white text-xs font-mono px-3 py-1 rounded-pill">Ev Koltuk Yıkama</span>
-          </div>
-          <h3 class="font-heading font-bold text-xl text-brand-primary mb-2">Koltuk Takımı & L Koltuk</h3>
-          <p class="font-body text-sm text-brand-text/70 mb-4">
-            Chester, kadife, keten, nubuk ve tay tüyü dahil tüm koltuk takımları, L köşe koltuklar, çekyat ve berjerler kumaşı yıpratmadan derinlemesine yıkanır.
-          </p>
-          <ul class="space-y-1.5 text-xs font-body text-brand-text/80 mb-5">
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent"></i> Çay, kahve, yağ, mürekkep ve ter lekesi sökücü</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent"></i> Sünger dibindeki toz, kir ve akar çekimi</li>
-          </ul>
-        </div>
-        <a href="#randevu" onclick="preselectService('Ev Koltuk Takımı Yıkama')" class="w-full bg-brand-blue hover:bg-brand-primary text-white font-heading font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-between transition-colors">
-          <span>Koltuk Fiyatı & Randevu</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-
-      <!-- Service 2: Araç Koltuk Yıkama -->
-      <div class="bg-white rounded-card p-6 border border-brand-blue/15 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all">
-        <div>
-          <div class="h-48 rounded-2xl overflow-hidden mb-5 relative">
-            <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=800&q=80" alt="Araç Koltuk Yıkama" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 bg-brand-blue text-white text-xs font-mono px-3 py-1 rounded-pill">Kapınızda Oto Koltuk</span>
-          </div>
-          <h3 class="font-heading font-bold text-xl text-brand-primary mb-2">Araç Koltuk Yıkama</h3>
-          <p class="font-body text-sm text-brand-text/70 mb-4">
-            Oto kuaförde sıra beklemeyin! Evinizin önünde veya iş yeri otoparkınızda binek araç, SUV, ticari araç ve minibüs koltuklarını yerinde yıkıyoruz.
-          </p>
-          <ul class="space-y-1.5 text-xs font-body text-brand-text/80 mb-5">
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent"></i> Su izlerini ve sigara kokusunu tamamen giderir</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent"></i> Kapı döşemeleri ve bebek oto koltuğu dahil</li>
-          </ul>
-        </div>
-        <a href="#randevu" onclick="preselectService('Araç Koltuk Yıkama')" class="w-full bg-brand-bg hover:bg-brand-blue hover:text-white text-brand-primary font-heading font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-between transition-colors">
-          <span>Araç Koltuk Fiyatı Al</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-
-      <!-- Service 3: Yatak, Baza, Sandalye & Yerinde Halı -->
-      <div class="bg-white rounded-card p-6 border border-brand-blue/15 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all">
-        <div>
-          <div class="h-48 rounded-2xl overflow-hidden mb-5 relative">
-            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=80" alt="Yatak Baza ve Sandalye Yıkama" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 bg-brand-accent text-white text-xs font-mono px-3 py-1 rounded-pill">Antibakteriyel Hijyen</span>
-          </div>
-          <h3 class="font-heading font-bold text-xl text-brand-primary mb-2">Yatak, Sandalye & Halı</h3>
-          <p class="font-body text-sm text-brand-text/70 mb-4">
-            Tek/çift kişilik yataklarınızı, kumaş baza başlıklarınızı, yemek masası sandalyelerinizi ve talebiniz halinde halılarınızı yerinde yıkıyoruz.
-          </p>
-          <ul class="space-y-1.5 text-xs font-body text-brand-text/80 mb-5">
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent"></i> Yataklardaki sarı ter lekelerine kesin çözüm</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent"></i> Alerji yapan toz akarı (mite) temizliği</li>
-          </ul>
-        </div>
-        <a href="#randevu" onclick="preselectService('Yatak / Baza / Sandalye Yıkama')" class="w-full bg-brand-bg hover:bg-brand-blue hover:text-white text-brand-primary font-heading font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-between transition-colors">
-          <span>Fiyat & Randevu Al</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-
-      <!-- Service 4: Esnaf, Kafe, Ofis & Oto Galeri -->
-      <div class="bg-white rounded-card p-6 border border-brand-blue/15 shadow-sm flex flex-col justify-between hover:shadow-xl transition-all">
-        <div>
-          <div class="h-48 rounded-2xl overflow-hidden mb-5 relative">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Esnaf ve Kurumsal Koltuk Yıkama" class="w-full h-full object-cover" />
-            <span class="absolute top-3 left-3 bg-brand-gold text-brand-primary font-bold text-xs font-mono px-3 py-1 rounded-pill">Esnaf Özel İndirimli</span>
-          </div>
-          <h3 class="font-heading font-bold text-xl text-brand-primary mb-2">Kafe, Ofis & Oto Galeri</h3>
-          <p class="font-body text-sm text-brand-text/70 mb-4">
-            Kafe/restoran loca koltukları, ofis çalışma sandalyeleri, oto galeri ve rent a car araç koltukları için mesai dışı toplu yıkama hizmeti.
-          </p>
-          <ul class="space-y-1.5 text-xs font-body text-brand-text/80 mb-5">
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent"></i> Kapanış sonrası / akşam yıkama imkanı</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-accent"></i> Çoklu koltuk ve filo araçlarda özel fiyat</li>
-          </ul>
-        </div>
-        <a href="#randevu" onclick="preselectService('Esnaf / Galeri / Kafe Toplu Koltuk Yıkama')" class="w-full bg-brand-bg hover:bg-brand-blue hover:text-white text-brand-primary font-heading font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-between transition-colors">
-          <span>Esnaf Teklifi Al</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Before / After Comparison & Result Showcase -->
-  <section id="oncesi-sonrasi" class="py-20 px-6 bg-brand-primary text-white">
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+  <!-- Clean White Before / After Section -->
+  <section id="oncesi-sonrasi" class="py-16 md:py-20 px-5 md:px-8 bg-white">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5">
-        <span class="font-mono text-xs uppercase tracking-widest text-brand-cyan font-semibold">GÖZLE GÖRÜLÜR KOLTUK TEMİZLİĞİ</span>
-        <h2 class="font-heading font-extrabold text-3xl md:text-5xl mt-2 leading-tight">
-          Çıkmaz Denilen Koltuk Lekelerinde <span class="font-drama italic font-normal text-brand-gold">ZEYTİN Farkı.</span>
+        <span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-semibold">DERİNLEMESİNE TEMİZLİK</span>
+        <h2 class="font-heading font-extrabold text-3xl md:text-4xl text-brand-dark mt-2 leading-tight">
+          Yüzeysel Silme Değil, Kökünden Hijyen.
         </h2>
-        <p class="font-body text-white/75 mt-4 leading-relaxed">
-          Yandaki çubuğu sağa-sola kaydırarak yıkama öncesi ve sonrası farkı görün. Koltuğun sadece üstünü silmiyoruz; süngerin en dibine işlemiş kirli suyu yüksek vakumla tamamen çekiyoruz.
+        <p class="font-body text-slate-600 mt-4 leading-relaxed">
+          Yandaki oku sağa-sola kaydırarak yıkama farkını inceleyin. Yüksek vakumlu makinelerimiz koltuğun sadece yüzeyini değil, süngerinin içindeki kirli suyu ve tozu da çekip alır.
         </p>
 
-        <div class="mt-8 space-y-4">
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-brand-accent/20 text-green-400 flex items-center justify-center shrink-0 mt-0.5">
-              <i data-lucide="leaf" class="w-5 h-5"></i>
-            </div>
+        <div class="mt-6 space-y-3">
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+            <i data-lucide="leaf" class="w-5 h-5 text-brand-olive shrink-0 mt-0.5"></i>
             <div>
-              <h4 class="font-heading font-bold text-base">Bitkisel & Bebek Dostu Koltuk Şampuanı</h4>
-              <p class="text-xs text-white/70 mt-1">Kumaşın rengini soldurmaz, sertleştirmez; bebekli evlerde ve evcil hayvanlı ortamlarda %100 güvenlidir.</p>
+              <h4 class="font-heading font-bold text-sm text-brand-dark">Bebek & Evcil Hayvan Dostu Solüsyon</h4>
+              <p class="text-xs text-slate-600 mt-0.5">Çamaşır suyu veya ağır kimyasal içermez; kumaşı sertleştirmez, rengini soldurmaz.</p>
             </div>
           </div>
 
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-brand-blue/20 text-brand-cyan flex items-center justify-center shrink-0 mt-0.5">
-              <i data-lucide="wind" class="w-5 h-5"></i>
-            </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+            <i data-lucide="wind" class="w-5 h-5 text-brand-blue shrink-0 mt-0.5"></i>
             <div>
-              <h4 class="font-heading font-bold text-base">Çift Motorlu Vakumla Hızlı Kuruma</h4>
-              <p class="text-xs text-white/70 mt-1">Sanayi tipi vakum makinemiz suyun %95'ini geri çeker; koltuklarınız nem ve koku yapmadan birkaç saatte kurur.</p>
+              <h4 class="font-heading font-bold text-sm text-brand-dark">Çift Motorlu Vakum ile Hızlı Kuruma</h4>
+              <p class="text-xs text-slate-600 mt-0.5">Verilen suyun %95'i geri vakumlanır; koltuklarınız nem ve koku yapmadan kısa sürede kurur.</p>
             </div>
           </div>
         </div>
@@ -621,365 +398,161 @@
 
       <!-- Interactive Slider Box -->
       <div class="lg:col-span-7">
-        <div id="ba-container" class="ba-slider rounded-card border-2 border-white/20 shadow-2xl h-[360px] sm:h-[440px] relative cursor-ew-resize">
-          <!-- AFTER (Clean image underneath) -->
+        <div id="ba-container" class="ba-slider rounded-card border border-slate-200 shadow-sm h-[320px] sm:h-[400px] relative cursor-ew-resize">
           <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80" alt="Yıkama Sonrası Tertemiz Koltuk" class="w-full h-full object-cover pointer-events-none" />
-          <span class="absolute top-4 right-4 bg-brand-accent text-white font-mono text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md z-20">
-            ✨ YIKAMA SONRASI (TERTEMİZ KOLTUK)
+          <span class="absolute top-4 right-4 bg-white/95 text-brand-olive border border-slate-200 font-mono text-[11px] font-bold px-3 py-1.5 rounded-full shadow-sm z-20">
+            SONRASI
           </span>
 
-          <!-- BEFORE (Darkened/Stained filter overlay clipped) -->
           <div id="ba-before-layer" class="ba-before z-10">
-            <img id="ba-before-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80" alt="Yıkama Öncesi Kirli Koltuk" class="h-full max-w-none object-cover pointer-events-none" style="filter: sepia(0.55) brightness(0.62) contrast(1.15);" />
-            <span class="absolute top-4 left-4 bg-amber-900/90 text-amber-200 font-mono text-xs font-bold px-3.5 py-1.5 rounded-full shadow-md">
-              ⚠️ YIKAMA ÖNCESİ (LEKE & KİR)
+            <img id="ba-before-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80" alt="Yıkama Öncesi Kirli Koltuk" class="h-full max-w-none object-cover pointer-events-none" style="filter: sepia(0.5) brightness(0.65) contrast(1.1);" />
+            <span class="absolute top-4 left-4 bg-slate-900/85 text-white font-mono text-[11px] font-bold px-3 py-1.5 rounded-full shadow-sm">
+              ÖNCESİ
             </span>
           </div>
 
-          <!-- Handle -->
           <div id="ba-handle" class="ba-handle z-30">
-            <div class="w-11 h-11 rounded-full bg-white text-brand-primary shadow-xl flex items-center justify-center absolute top-1/2 -translate-y-1/2 -translate-x-1/2 font-bold">
-              <i data-lucide="move-horizontal" class="w-5 h-5"></i>
+            <div class="w-10 h-10 rounded-full bg-white text-brand-dark border border-slate-200 shadow-md flex items-center justify-center absolute top-1/2 -translate-y-1/2 -translate-x-1/2">
+              <i data-lucide="move-horizontal" class="w-4 h-4"></i>
             </div>
           </div>
         </div>
-        <p class="text-center font-mono text-xs text-white/60 mt-3">
-          ↔ Ortadaki oku sağa ve sola kaydırarak koltuk temizliği farkını test edin
+        <p class="text-center font-mono text-xs text-slate-400 mt-2.5">
+          ↔ Ortadaki oku sağa ve sola kaydırabilirsiniz
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Detailed Service Items Checklist ("Neler Yıkıyoruz?") -->
-  <section id="paketler" class="py-20 px-6 max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-semibold">DETAYLI KOLTUK YIKAMA PAKETLERİMİZ</span>
-      <h2 class="font-heading font-extrabold text-3xl md:text-5xl text-brand-primary mt-2">
-        Yerinde Neler Yıkıyoruz?
-      </h2>
-      <p class="font-body text-brand-text/70 mt-3">
-        Ev koltuk takımınızdan otomobil koltuklarınıza, ofis ve kafe koltuklarınızdan yataklarınıza kadar tüm döşemeli eşyalarınızı yerinde yıkıyoruz.
-      </p>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      <!-- Box 1: Ev Koltuk Yıkama (Highlighted as Main Service!) -->
-      <div class="bg-brand-primary text-white rounded-card p-8 border-2 border-brand-cyan shadow-xl relative flex flex-col justify-between">
-        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-gold text-brand-primary font-mono font-extrabold text-xs px-4 py-1 rounded-full shadow">
-          EN ÇOK TERCİH EDİLEN
-        </span>
-        <div>
-          <div class="w-12 h-12 rounded-2xl bg-brand-cyan/20 text-brand-cyan flex items-center justify-center mb-5">
-            <i data-lucide="sofa" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-heading font-extrabold text-2xl text-white mb-2">Ev Koltuk & Yatak Yıkama</h3>
-          <p class="text-sm text-white/70 mb-6">Evinizin konforunda, etrafı ıslatmadan ve kirletmeden derinlemesine koltuk yıkama.</p>
-          <ul class="space-y-3 text-sm font-body text-white/90 mb-8">
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i> 3+3+1+1 Tam Koltuk Takımı Yıkama</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i> L Koltuk & Köşe Takımı Yıkama</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i> Çekyat, Kanepe, Puf & Berjer Yıkama</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i> Yemek Masası Sandalyeleri Yıkama</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i> Çift / Tek Kişilik Yatak & Baza Başlığı</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i> İsteğe Bağlı Yerinde Halı Yıkama</li>
-          </ul>
-        </div>
-        <a href="#randevu" onclick="preselectService('Ev Koltuk Takımı Yıkama')" class="w-full bg-brand-accent hover:bg-green-500 text-white font-heading font-bold text-sm py-3.5 px-6 rounded-xl text-center transition-colors shadow-lg">
-          Ev Koltuk Fiyatı Sor →
-        </a>
-      </div>
-
-      <!-- Box 2: Mobil Araç Koltuk Yıkama -->
-      <div class="bg-white rounded-card p-8 border border-brand-blue/20 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-2xl bg-brand-blue/10 text-brand-blue flex items-center justify-center mb-5">
-            <i data-lucide="car-front" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-heading font-extrabold text-2xl text-brand-primary mb-2">Mobil Araç Koltuk Yıkama</h3>
-          <p class="text-sm text-brand-text/65 mb-6">Aracınızı oto kuaföre bırakmayın; evinizin veya iş yerinizin otoparkında yıkayalım.</p>
-          <ul class="space-y-3 text-sm font-body text-brand-text/85 mb-8">
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Binek Otomobil (5 Koltuk) Detaylı Yıkama</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> SUV, Jeep & 7 Kişilik Araç Koltukları</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Hafif Ticari (Doblo, Courier, Transporter)</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Servis Minibüsü & Midibüs Koltukları</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Kapı Döşemeleri & Bagaj Halısı Temizliği</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-blue shrink-0"></i> Bebek Puseti & Çocuk Oto Koltuğu</li>
-          </ul>
-        </div>
-        <a href="#randevu" onclick="preselectService('Araç Koltuk Yıkama')" class="w-full bg-brand-blue hover:bg-brand-primary text-white font-heading font-bold text-sm py-3.5 px-6 rounded-xl text-center transition-colors">
-          Araç Koltuk Fiyatı Sor →
-        </a>
-      </div>
-
-      <!-- Box 3: Esnaf & Kurumsal -->
-      <div class="bg-white rounded-card p-8 border border-brand-blue/15 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="w-12 h-12 rounded-2xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-5">
-            <i data-lucide="store" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-heading font-extrabold text-2xl text-brand-primary mb-2">Esnaf & Kurumsal Koltuk</h3>
-          <p class="text-sm text-brand-text/65 mb-6">Bölge esnafımıza ve şirketlere özel çoklu koltuk yıkama indirimi ve mesai dışı servis.</p>
-          <ul class="space-y-3 text-sm font-body text-brand-text/85 mb-8">
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-accent shrink-0"></i> Oto Galeriler (Satış Öncesi Yerinde Araç Koltuk)</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-accent shrink-0"></i> Rent a Car Filo Araç Koltuk Yıkama</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-accent shrink-0"></i> Kafe, Restoran & Loca Koltuk/Sandalyeleri</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-accent shrink-0"></i> Ofis, Büro & Bekleme Salonu Koltukları</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-accent shrink-0"></i> Otel, Pansiyon, Yurt & Kreş Yatak/Koltukları</li>
-            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-accent shrink-0"></i> Kurumsal Düzenli Bakım Anlaşması</li>
-          </ul>
-        </div>
-        <a href="#randevu" onclick="preselectService('Esnaf / Galeri / Kafe Toplu Koltuk Yıkama')" class="w-full bg-brand-bg hover:bg-brand-blue hover:text-white text-brand-primary font-heading font-bold text-sm py-3.5 px-6 rounded-xl text-center transition-colors">
-          Esnaf Özel Teklifi Al →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Features Section (3 Functional Cards) -->
-  <section id="teknoloji" class="py-20 px-6 bg-white border-y border-brand-blue/10">
+  <!-- 3 Simple Steps Section -->
+  <section id="nasil-calisir" class="py-16 md:py-20 px-5 md:px-8 bg-brand-soft border-y border-slate-100">
     <div class="max-w-6xl mx-auto">
-      <span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-semibold">TEKNOLOJİ & SÜREÇ</span>
-      <h2 class="font-heading font-extrabold text-3xl md:text-5xl text-brand-primary mt-2 mb-4">
-        Neden <span class="font-drama italic font-normal text-brand-blue">ZEYTİN Koltuk Yıkama?</span>
-      </h2>
-      <p class="font-body text-brand-text/65 max-w-xl mb-14">
-        Kumaşın 10 cm altına işleyen püskürtme-emmeli sanayi tipi makinelerimizle hem ev koltuklarınızda hem araç koltuklarınızda derin temizlik sağlıyoruz.
-      </p>
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-brand-olive font-semibold">3 KOLAY ADIM</span>
+        <h2 class="font-heading font-extrabold text-3xl md:text-4xl text-brand-dark mt-2">
+          Nasıl Çalışıyoruz?
+        </h2>
+      </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <!-- Card 1: Diagnostic Shuffler -->
-        <div class="feature-card relative min-h-[320px] flex flex-col justify-end">
-          <div class="absolute inset-x-6 top-6 h-36 relative perspective-[1000px]">
-            <div class="shuffler-item absolute inset-0 bg-brand-bg border border-brand-blue/20 rounded-xl p-4 shadow-sm z-30 translate-y-0 scale-100 opacity-100 transition-all duration-500">
-              <div class="flex items-center gap-2 mb-2">
-                <div class="w-2.5 h-2.5 rounded-full bg-brand-accent"></div>
-                <span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-semibold">1. AŞAMA: ENZİMLİ SOLÜSYON</span>
-              </div>
-              <p class="font-heading font-semibold text-sm text-brand-primary">Koltuk kumaşına özel bitkisel antibakteriyel şampuan ve leke sökücü uygulama.</p>
-            </div>
-            <div class="shuffler-item absolute inset-0 bg-brand-bg border border-brand-blue/20 rounded-xl p-4 shadow-sm z-20 translate-y-3 scale-[0.95] opacity-60 transition-all duration-500">
-              <div class="flex items-center gap-2 mb-2">
-                <div class="w-2.5 h-2.5 rounded-full bg-brand-blue"></div>
-                <span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-semibold">2. AŞAMA: DOKU DOSTU FIRÇA</span>
-              </div>
-              <p class="font-heading font-semibold text-sm text-brand-primary">İnatçı lekeleri koltuk kumaşını tüylendirmeden ve yıpratmadan yumuşak fırçalama.</p>
-            </div>
-            <div class="shuffler-item absolute inset-0 bg-brand-bg border border-brand-blue/20 rounded-xl p-4 shadow-sm z-10 translate-y-6 scale-[0.9] opacity-30 transition-all duration-500">
-              <div class="flex items-center gap-2 mb-2">
-                <div class="w-2.5 h-2.5 rounded-full bg-brand-gold"></div>
-                <span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-semibold">3. AŞAMA: YÜKSEK VAKUM</span>
-              </div>
-              <p class="font-heading font-semibold text-sm text-brand-primary">Koltuk süngerindeki kirli suyu %95 oranında çeken çift motorlu vakumlama.</p>
-            </div>
-          </div>
-
-          <h3 class="font-heading font-bold text-xl text-brand-primary mt-8 mb-2">3 Aşamalı Derin Koltuk Yıkama</h3>
-          <p class="font-body text-sm text-brand-text/70">Koltuk süngerinin dibine çöken kir, toz ve kokuları yüzeye çıkarıp tamamen vakumluyoruz.</p>
+        <div class="bg-white rounded-card p-7 border border-slate-200">
+          <span class="font-mono text-xs font-bold text-brand-olive bg-lime-50 px-3 py-1 rounded-full">ADIM 01</span>
+          <h3 class="font-heading font-bold text-lg text-brand-dark mt-4 mb-2">WhatsApp'tan Yazın</h3>
+          <p class="font-body text-sm text-slate-600">
+            Aşağıdaki formdan hizmetinizi seçin veya yıkanacak koltuğun fotoğrafını gönderin; size hemen net fiyatımızı söyleyelim.
+          </p>
         </div>
 
-        <!-- Card 2: Telemetry Typewriter -->
-        <div class="feature-card min-h-[320px] flex flex-col">
-          <div class="bg-brand-primary text-white rounded-xl p-5 mb-6 flex-1 border border-brand-blue/30 shadow-inner relative overflow-hidden">
-            <div class="absolute top-4 right-4 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-              <span class="font-mono text-[0.65rem] uppercase tracking-widest text-brand-cyan">CANLI SAHA AKIŞI</span>
-            </div>
-
-            <div class="font-mono text-xs text-white/50 mb-2">ZEYTİN MOBİL KOLTUK SERVİSİ</div>
-            <div class="font-mono text-sm leading-relaxed mt-4">
-              <span class="text-brand-cyan">&gt; </span>
-              <span id="typewriter-text"></span><span class="animate-pulse bg-brand-cyan w-1.5 h-4 inline-block align-middle ml-1"></span>
-            </div>
-          </div>
-
-          <h3 class="font-heading font-bold text-xl text-brand-primary mb-2">Tam Donanımlı Mobil Araç</h3>
-          <p class="font-body text-sm text-brand-text/70">Gebze, Darıca, Çayırova, Beylikbağı, Şekerpınar ve Bayramoğlu'nda kapınızdayız.</p>
+        <div class="bg-white rounded-card p-7 border border-slate-200">
+          <span class="font-mono text-xs font-bold text-brand-blue bg-sky-50 px-3 py-1 rounded-full">ADIM 02</span>
+          <h3 class="font-heading font-bold text-lg text-brand-dark mt-4 mb-2">Kapınıza Gelelim</h3>
+          <p class="font-body text-sm text-slate-600">
+            Gebze, Darıca, Çayırova, Beylikbağı, Şekerpınar ve Bayramoğlu'nda size uygun gün ve saatte mobil aracımızla gelelim.
+          </p>
         </div>
 
-        <!-- Card 3: Status Grid -->
-        <div class="feature-card min-h-[320px] flex flex-col">
-          <div class="grid grid-cols-7 gap-1.5 mb-auto pt-3">
-            <div class="text-center font-mono text-[0.65rem] uppercase tracking-widest text-brand-text/50 mb-1">Pzt</div>
-            <div class="text-center font-mono text-[0.65rem] uppercase tracking-widest text-brand-text/50 mb-1">Sal</div>
-            <div class="text-center font-mono text-[0.65rem] uppercase tracking-widest text-brand-text/50 mb-1">Çar</div>
-            <div class="text-center font-mono text-[0.65rem] uppercase tracking-widest text-brand-text/50 mb-1">Per</div>
-            <div class="text-center font-mono text-[0.65rem] uppercase tracking-widest text-brand-text/50 mb-1">Cum</div>
-            <div class="text-center font-mono text-[0.65rem] uppercase tracking-widest text-brand-text/50 mb-1">Cmt</div>
-            <div class="text-center font-mono text-[0.65rem] uppercase tracking-widest text-brand-text/50 mb-1">Paz</div>
-
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-            <div class="h-8 rounded-md bg-brand-blue/10 grid-cell highlight"></div>
-          </div>
-
-          <div class="mt-4 inline-flex items-center gap-2 text-xs font-mono text-brand-accent bg-brand-accent/10 px-3 py-1 rounded-pill w-fit">
-            <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Haftanın 7 Günü Hizmet
-          </div>
-
-          <h3 class="font-heading font-bold text-xl text-brand-primary mt-4 mb-2">Esnek Randevu Saatleri</h3>
-          <p class="font-body text-sm text-brand-text/70">Gündüz evlere, akşam veya hafta sonu çalışanlara ve esnaflara özel randevu planlaması.</p>
+        <div class="bg-white rounded-card p-7 border border-slate-200">
+          <span class="font-mono text-xs font-bold text-brand-olive bg-lime-50 px-3 py-1 rounded-full">ADIM 03</span>
+          <h3 class="font-heading font-bold text-lg text-brand-dark mt-4 mb-2">Derin Yıkama & Teslim</h3>
+          <p class="font-body text-sm text-slate-600">
+            Etrafı ıslatmadan ortalama 1 - 1.5 saat içinde yıkama ve yüksek vakum işlemini tamamlayıp tertemiz teslim edelim.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Customer Reviews Section -->
-  <section id="yorumlar" class="py-20 px-6 max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-semibold">BÖLGE SAKİNLERİ & ESNAFLARIMIZ NE DİYOR?</span>
-      <h2 class="font-heading font-extrabold text-3xl md:text-5xl text-brand-primary mt-2">
-        Müşteri Memnuniyeti
-      </h2>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white border border-brand-blue/15 rounded-card p-7 shadow-sm">
-        <div class="flex items-center gap-1 text-brand-gold mb-4 text-lg">★★★★★</div>
-        <p class="font-body text-sm text-brand-text/80 italic mb-6 leading-relaxed">
-          "Çocukların meyve suyu döktüğü krem rengi L koltuğumuzdan hiç umudum yoktu. Zeytin Koltuk Yıkama ekibi tam saatinde geldi, tek bir leke bile kalmadı, koltuklarımız mis gibi koktu."
-        </p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-brand-blue/15 text-brand-blue flex items-center justify-center font-heading font-bold text-sm">FÖ</div>
-          <div>
-            <p class="font-heading font-bold text-sm text-brand-primary">Fatma Özkan</p>
-            <p class="font-mono text-xs text-brand-text/50">Gebze • Ev L Koltuk Yıkama</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white border border-brand-blue/15 rounded-card p-7 shadow-sm">
-        <div class="flex items-center gap-1 text-brand-gold mb-4 text-lg">★★★★★</div>
-        <p class="font-body text-sm text-brand-text/80 italic mb-6 leading-relaxed">
-          "Oto galerimizdeki araçların koltuk temizliği için Zeytin ekibini çağırıyoruz. Dükkanın önüne gelip araçları hiç yerinden oynatmadan pırıl pırıl yapıyorlar. İşçilikleri 10 numara."
-        </p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-brand-accent/15 text-brand-accent flex items-center justify-center font-heading font-bold text-sm">MK</div>
-          <div>
-            <p class="font-heading font-bold text-sm text-brand-primary">Murat Kaya</p>
-            <p class="font-mono text-xs text-brand-text/50">Çayırova • Oto Galeri Araç Koltuk Yıkama</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white border border-brand-blue/15 rounded-card p-7 shadow-sm">
-        <div class="flex items-center gap-1 text-brand-gold mb-4 text-lg">★★★★★</div>
-        <p class="font-body text-sm text-brand-text/80 italic mb-6 leading-relaxed">
-          "Darıca Bayramoğlu'ndaki evimizde hem 3+3+1+1 koltuk takımımızı hem yataklarımızı yıkadılar. Çıkan simsiyah suyu görünce şok olduk. Vakumları çok güçlü olduğu için aynı gün kurudu."
-        </p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-brand-gold/20 text-amber-700 flex items-center justify-center font-heading font-bold text-sm">SA</div>
-          <div>
-            <p class="font-heading font-bold text-sm text-brand-primary">Serkan Aydın</p>
-            <p class="font-mono text-xs text-brand-text/50">Darıca / Bayramoğlu • Koltuk Takımı & Yatak</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section (Sıkça Sorulan Sorular) -->
-  <section id="sss" class="py-16 px-6 max-w-4xl mx-auto">
-    <div class="text-center mb-12">
-      <span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-semibold">MERAK EDİLENLER</span>
-      <h2 class="font-heading font-extrabold text-3xl md:text-4xl text-brand-primary mt-2">
-        Sıkça Sorulan Sorular
-      </h2>
-    </div>
-
-    <div class="space-y-4">
-      <details class="group bg-white rounded-2xl border border-brand-blue/15 p-6 cursor-pointer" open>
-        <summary class="flex items-center justify-between font-heading font-bold text-base text-brand-primary list-none">
-          <span>1. Yıkanan ev koltukları ve araç koltukları kaç saatte kurur?</span>
-          <i data-lucide="chevron-down" class="w-5 h-5 text-brand-blue group-open:rotate-180 transition-transform"></i>
-        </summary>
-        <p class="font-body text-sm text-brand-text/75 mt-3 leading-relaxed">
-          Sanayi tipi yüksek vakumlu makinelerimiz koltuğa verilen suyun %95'ini geri çeker. Oda sıcaklığına ve havalandırmaya bağlı olarak yazın <strong>2-4 saat</strong>, kışın ise ortalama <strong>4-6 saat</strong> içinde tamamen kurur ve kullanıma hazır hale gelir.
-        </p>
-      </details>
-
-      <details class="group bg-white rounded-2xl border border-brand-blue/15 p-6 cursor-pointer">
-        <summary class="flex items-center justify-between font-heading font-bold text-base text-brand-primary list-none">
-          <span>2. Yerinde koltuk yıkama sırasında evim veya parkem ıslanır/kirlenir mi?</span>
-          <i data-lucide="chevron-down" class="w-5 h-5 text-brand-blue group-open:rotate-180 transition-transform"></i>
-        </summary>
-        <p class="font-body text-sm text-brand-text/75 mt-3 leading-relaxed">
-          Kesinlikle hayır. Özel püskürtme-emme koltuk başlıklarımız suyu sadece koltuk kumaşına verir ve aynı anda geri vakumlar. Etrafa su sıçramaz, parkelerinize veya duvarlarınıza zarar gelmez.
-        </p>
-      </details>
-
-      <details class="group bg-white rounded-2xl border border-brand-blue/15 p-6 cursor-pointer">
-        <summary class="flex items-center justify-between font-heading font-bold text-base text-brand-primary list-none">
-          <span>3. Araç koltuk yıkaması için aracımı nereye getirmem gerekiyor?</span>
-          <i data-lucide="chevron-down" class="w-5 h-5 text-brand-blue group-open:rotate-180 transition-transform"></i>
-        </summary>
-        <p class="font-body text-sm text-brand-text/75 mt-3 leading-relaxed">
-          Aracınızı hiçbir yere getirmenize gerek yok! Mobil aracımız ve uzun hortum/kablo donanımımızla evinizin önüne, sitenizin otoparkına veya iş yerinize gelerek aracınızın olduğu yerde koltuk yıkamasını gerçekleştiriyoruz.
-        </p>
-      </details>
-
-      <details class="group bg-white rounded-2xl border border-brand-blue/15 p-6 cursor-pointer">
-        <summary class="flex items-center justify-between font-heading font-bold text-base text-brand-primary list-none">
-          <span>4. Hangi bölgelere hizmet veriyorsunuz?</span>
-          <i data-lucide="chevron-down" class="w-5 h-5 text-brand-blue group-open:rotate-180 transition-transform"></i>
-        </summary>
-        <p class="font-body text-sm text-brand-text/75 mt-3 leading-relaxed">
-          Kocaeli <strong>Gebze, Darıca, Çayırova, Beylikbağı, Şekerpınar ve Bayramoğlu</strong> bölgelerinin tüm mahallelerine ekstra servis ücreti almadan hizmet veriyoruz.
-        </p>
-      </details>
-    </div>
-  </section>
-
-  <!-- Interactive WhatsApp Booking & Price Request Form -->
-  <section id="randevu" class="py-20 px-6 bg-gradient-to-b from-brand-bg to-blue-100/60">
-    <div class="max-w-4xl mx-auto bg-white rounded-[2.5rem] p-8 md:p-12 border border-brand-blue/20 shadow-2xl">
-      <div class="text-center max-w-xl mx-auto mb-10">
-        <div class="inline-flex items-center gap-2 bg-brand-accent/10 text-brand-accent px-4 py-1.5 rounded-pill text-xs font-mono font-semibold mb-3">
-          <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
-          HIZLI WHATSAPP RANDEVU & FİYAT FORMU
-        </div>
-        <h2 class="font-heading font-extrabold text-3xl md:text-4xl text-brand-primary">
-          30 Saniyede Koltuk Yıkama Fiyatı Alın
+  <!-- FAQ Section -->
+  <section id="sss" class="py-16 md:py-20 px-5 md:px-8 bg-white">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-semibold">MERAK EDİLENLER</span>
+        <h2 class="font-heading font-extrabold text-3xl text-brand-dark mt-2">
+          Sıkça Sorulan Sorular
         </h2>
-        <p class="font-body text-sm text-brand-text/70 mt-2">
-          Yıkatmak istediğiniz koltuk türünü ve bölgenizi seçin, tek tuşla WhatsApp üzerinden ustamıza hazır mesaj olarak gönderilsin.
+      </div>
+
+      <div class="space-y-3">
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 cursor-pointer" open>
+          <summary class="flex items-center justify-between font-heading font-bold text-sm sm:text-base text-brand-dark list-none">
+            <span>Yıkanan ev koltukları ve araç koltukları kaç saatte kurur?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform shrink-0 ml-2"></i>
+          </summary>
+          <p class="font-body text-sm text-slate-600 mt-3 leading-relaxed">
+            Yüksek vakumlu makinelerimiz suyun %95'ini geri çeker. Oda sıcaklığına bağlı olarak yazın <strong>2-4 saat</strong>, kışın ortalama <strong>4-6 saat</strong> içinde tamamen kurur.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-heading font-bold text-sm sm:text-base text-brand-dark list-none">
+            <span>Yerinde yıkama sırasında parkelerim veya etraf ıslanır mı?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform shrink-0 ml-2"></i>
+          </summary>
+          <p class="font-body text-sm text-slate-600 mt-3 leading-relaxed">
+            Hayır. Özel püskürtme-emme başlıklarımız suyu sadece koltuk kumaşına uygular ve aynı anda vakumlar; etrafa su sıçramaz.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-heading font-bold text-sm sm:text-base text-brand-dark list-none">
+            <span>Araç koltuk yıkaması için aracımı nereye getirmeliyim?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform shrink-0 ml-2"></i>
+          </summary>
+          <p class="font-body text-sm text-slate-600 mt-3 leading-relaxed">
+            Aracınızı bir yere getirmenize gerek yok; mobil ekibimizle evinizin önüne, site otoparkınıza veya iş yerinize gelerek yerinde yıkıyoruz.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-200 p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-heading font-bold text-sm sm:text-base text-brand-dark list-none">
+            <span>Hangi bölgelere servis ücreti olmadan geliyorsunuz?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform shrink-0 ml-2"></i>
+          </summary>
+          <p class="font-body text-sm text-slate-600 mt-3 leading-relaxed">
+            Kocaeli <strong>Gebze, Darıca, Çayırova, Beylikbağı, Şekerpınar ve Bayramoğlu</strong> bölgelerinin tamamına ücretsiz servisimiz vardır.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean White WhatsApp Booking Form -->
+  <section id="randevu" class="py-16 md:py-20 px-5 md:px-8 bg-brand-soft border-t border-slate-100">
+    <div class="max-w-3xl mx-auto bg-white rounded-card p-7 md:p-10 border border-slate-200 shadow-sm">
+      <div class="text-center max-w-lg mx-auto mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-brand-olive font-semibold">HIZLI FİYAT & RANDEVU</span>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-brand-dark mt-2">
+          30 Saniyede WhatsApp'tan Fiyat Alın
+        </h2>
+        <p class="font-body text-sm text-slate-500 mt-2">
+          Hizmetinizi ve bölgenizi seçin, ustamıza hazır mesaj olarak iletilsin.
         </p>
       </div>
 
-      <div class="space-y-6">
+      <div class="space-y-5">
         <!-- Step 1: Select Services -->
         <div>
-          <label class="block font-heading font-bold text-sm text-brand-primary mb-3">
-            1. Hangi Hizmeti İstiyorsunuz? (Birden fazla seçebilirsiniz)
+          <label class="block font-heading font-bold text-sm text-brand-dark mb-2.5">
+            1. Hangi Hizmeti İstiyorsunuz?
           </label>
           <div id="service-chips" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <button type="button" onclick="toggleChip(this)" data-service="Ev Koltuk Takımı Yıkama" class="service-chip selected text-left px-4 py-3 rounded-xl border border-brand-text/15 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
+            <button type="button" onclick="toggleChip(this)" data-service="Ev Koltuk Takımı Yıkama" class="service-chip selected text-left px-3.5 py-3 rounded-xl border border-slate-200 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
               <i data-lucide="armchair" class="w-4 h-4 shrink-0"></i> Ev Koltuk Takımı
             </button>
-            <button type="button" onclick="toggleChip(this)" data-service="L Koltuk / Köşe Takımı Yıkama" class="service-chip text-left px-4 py-3 rounded-xl border border-brand-text/15 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
+            <button type="button" onclick="toggleChip(this)" data-service="L Koltuk / Köşe Takımı Yıkama" class="service-chip text-left px-3.5 py-3 rounded-xl border border-slate-200 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
               <i data-lucide="sofa" class="w-4 h-4 shrink-0"></i> L / Köşe Koltuk
             </button>
-            <button type="button" onclick="toggleChip(this)" data-service="Araç Koltuk Yıkama" class="service-chip text-left px-4 py-3 rounded-xl border border-brand-text/15 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
-              <i data-lucide="car" class="w-4 h-4 shrink-0"></i> Araç Koltuk Yıkama
+            <button type="button" onclick="toggleChip(this)" data-service="Araç Koltuk Yıkama" class="service-chip text-left px-3.5 py-3 rounded-xl border border-slate-200 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
+              <i data-lucide="car" class="w-4 h-4 shrink-0"></i> Araç Koltuk
             </button>
-            <button type="button" onclick="toggleChip(this)" data-service="Yatak / Baza / Sandalye Yıkama" class="service-chip text-left px-4 py-3 rounded-xl border border-brand-text/15 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
+            <button type="button" onclick="toggleChip(this)" data-service="Yatak / Baza / Sandalye Yıkama" class="service-chip text-left px-3.5 py-3 rounded-xl border border-slate-200 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
               <i data-lucide="bed-double" class="w-4 h-4 shrink-0"></i> Yatak / Sandalye
             </button>
-            <button type="button" onclick="toggleChip(this)" data-service="Yerinde Halı Yıkama" class="service-chip text-left px-4 py-3 rounded-xl border border-brand-text/15 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
+            <button type="button" onclick="toggleChip(this)" data-service="Yerinde Halı Yıkama" class="service-chip text-left px-3.5 py-3 rounded-xl border border-slate-200 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
               <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i> Yerinde Halı
             </button>
-            <button type="button" onclick="toggleChip(this)" data-service="Esnaf / Galeri / Kafe Toplu Koltuk Yıkama" class="service-chip text-left px-4 py-3 rounded-xl border border-brand-text/15 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
-              <i data-lucide="building-2" class="w-4 h-4 shrink-0"></i> Esnaf / Galeri / Kafe
+            <button type="button" onclick="toggleChip(this)" data-service="Esnaf / Galeri / Kafe Toplu Koltuk Yıkama" class="service-chip text-left px-3.5 py-3 rounded-xl border border-slate-200 font-heading font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
+              <i data-lucide="building-2" class="w-4 h-4 shrink-0"></i> Esnaf / Kafe / Galeri
             </button>
           </div>
         </div>
@@ -987,111 +560,107 @@
         <!-- Step 2: District & Name -->
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label for="region" class="block font-heading font-bold text-sm text-brand-primary mb-2">2. Bölgeniz / Mahalleniz</label>
-            <select id="region" class="w-full px-4 py-3.5 rounded-xl bg-brand-bg border border-brand-text/15 font-body text-sm focus:outline-none focus:border-brand-blue">
+            <label for="region" class="block font-heading font-bold text-sm text-brand-dark mb-1.5">2. Bölgeniz</label>
+            <select id="region" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 font-body text-sm focus:outline-none focus:border-brand-olive">
               <option value="Gebze">Gebze</option>
               <option value="Darıca">Darıca</option>
               <option value="Çayırova">Çayırova</option>
               <option value="Beylikbağı">Beylikbağı</option>
               <option value="Şekerpınar">Şekerpınar</option>
               <option value="Bayramoğlu">Bayramoğlu</option>
-              <option value="Diğer (Kocaeli / Yakın Bölge)">Diğer (Yakın Bölge)</option>
+              <option value="Diğer (Yakın Bölge)">Diğer (Yakın Bölge)</option>
             </select>
           </div>
           <div>
-            <label for="cust-name" class="block font-heading font-bold text-sm text-brand-primary mb-2">3. Adınız Soyadınız</label>
-            <input id="cust-name" type="text" placeholder="Örn: Ahmet Yılmaz" class="w-full px-4 py-3.5 rounded-xl bg-brand-bg border border-brand-text/15 font-body text-sm focus:outline-none focus:border-brand-blue" />
+            <label for="cust-name" class="block font-heading font-bold text-sm text-brand-dark mb-1.5">3. Adınız Soyadınız</label>
+            <input id="cust-name" type="text" placeholder="Örn: Ahmet Yılmaz" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 font-body text-sm focus:outline-none focus:border-brand-olive" />
           </div>
         </div>
 
         <!-- Step 3: Extra Notes -->
         <div>
-          <label for="cust-note" class="block font-heading font-bold text-sm text-brand-primary mb-2">4. Ek Notunuz veya Uygun Gün/Saat (İsteğe Bağlı)</label>
-          <input id="cust-note" type="text" placeholder="Örn: 1 takım koltuk ve 1 binek araç koltuğu yıkanacak, Cumartesi öğleden sonra uygunum." class="w-full px-4 py-3.5 rounded-xl bg-brand-bg border border-brand-text/15 font-body text-sm focus:outline-none focus:border-brand-blue" />
+          <label for="cust-note" class="block font-heading font-bold text-sm text-brand-dark mb-1.5">4. Ek Notunuz (İsteğe Bağlı)</label>
+          <input id="cust-note" type="text" placeholder="Örn: 1 koltuk takımı ve 1 araç yıkanacak, hafta sonu uygunum." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 font-body text-sm focus:outline-none focus:border-brand-olive" />
         </div>
 
-        <!-- Submit Buttons for Both Masters -->
-        <div class="grid sm:grid-cols-2 gap-4 pt-2">
-          <button type="button" onclick="sendWhatsAppOrder('905337947725', 'Emrullah Usta')" class="magnetic-btn w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-4 px-6 rounded-2xl font-heading font-bold text-sm shadow-lg shadow-[#25D366]/25 flex items-center justify-center gap-3">
-            <i data-lucide="send" class="w-5 h-5"></i>
+        <!-- Submit Buttons -->
+        <div class="grid sm:grid-cols-2 gap-3.5 pt-2">
+          <button type="button" onclick="sendWhatsAppOrder('905337947725', 'Emrullah Usta')" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-3.5 px-5 rounded-xl font-heading font-bold text-sm shadow-sm flex items-center justify-center gap-2.5 transition-colors">
+            <i data-lucide="send" class="w-4 h-4"></i>
             <div class="text-left">
-              <span class="block">WhatsApp'tan Gönder (1. Hat)</span>
-              <span class="block font-mono text-xs opacity-90">Emrullah DAŞDEMİR • 0533 794 77 25</span>
+              <span class="block leading-tight">WhatsApp (1. Hat)</span>
+              <span class="block font-mono text-[11px] opacity-90">Emrullah DAŞDEMİR • 0533 794 77 25</span>
             </div>
           </button>
 
-          <button type="button" onclick="sendWhatsAppOrder('905384104324', 'Mustafa Usta')" class="magnetic-btn w-full bg-brand-blue hover:bg-brand-primary text-white py-4 px-6 rounded-2xl font-heading font-bold text-sm shadow-lg shadow-brand-blue/25 flex items-center justify-center gap-3">
-            <i data-lucide="send" class="w-5 h-5"></i>
+          <button type="button" onclick="sendWhatsAppOrder('905384104324', 'Mustafa Usta')" class="w-full bg-brand-dark hover:bg-brand-olive text-white py-3.5 px-5 rounded-xl font-heading font-bold text-sm shadow-sm flex items-center justify-center gap-2.5 transition-colors">
+            <i data-lucide="send" class="w-4 h-4"></i>
             <div class="text-left">
-              <span class="block">WhatsApp'tan Gönder (2. Hat)</span>
-              <span class="block font-mono text-xs opacity-90">Mustafa KARAVİRAN • 0538 410 43 24</span>
+              <span class="block leading-tight">WhatsApp (2. Hat)</span>
+              <span class="block font-mono text-[11px] opacity-90">Mustafa KARAVİRAN • 0538 410 43 24</span>
             </div>
           </button>
         </div>
-
-        <p class="text-xs font-mono text-brand-text/50 text-center">
-          💡 İpucu: WhatsApp penceresi açıldığında yıkanacak koltuğun veya aracın fotoğrafını da ekleyebilirsiniz.
-        </p>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="bg-brand-primary text-white rounded-t-[3.5rem] mt-12 pt-16 pb-12 px-6">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-10 mb-12">
-      <!-- Col 1: Brand -->
+  <!-- Clean Light Footer -->
+  <footer class="bg-white border-t border-slate-200 pt-14 pb-10 px-5 md:px-8">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-8 mb-10">
+      <!-- Brand -->
       <div class="md:col-span-2">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="w-10 h-10 rounded-full bg-brand-accent flex items-center justify-center text-white font-heading font-extrabold">Z</span>
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-xl overflow-hidden bg-white border border-slate-100">
+            <img src="logo-ikon.jpg" alt="Zeytin Koltuk Yıkama" class="w-full h-full object-cover scale-[1.55]" />
+          </div>
           <div>
-            <h3 class="font-heading font-extrabold text-xl text-white">ZEYTİN KOLTUK YIKAMA</h3>
-            <p class="font-mono text-xs text-brand-cyan">Yerinde Ev Koltuğu • Araç Koltuğu • Yatak & Sandalye Yıkama</p>
+            <h3 class="font-heading font-extrabold text-lg text-brand-dark leading-none">ZEYTİN KOLTUK YIKAMA</h3>
+            <p class="font-mono text-[11px] text-brand-olive mt-0.5">Ev Koltuğu • Araç Koltuğu • Yatak & Sandalye</p>
           </div>
         </div>
-        <p class="font-body text-sm text-white/70 max-w-md leading-relaxed">
-          Kocaeli Gebze, Darıca, Çayırova, Beylikbağı, Şekerpınar ve Bayramoğlu bölgelerinde tam donanımlı mobil aracımızla ev, araç ve iş yerlerinize yerinde profesyonel koltuk yıkama hizmeti sunuyoruz.
+        <p class="font-body text-sm text-slate-600 max-w-md leading-relaxed">
+          Kocaeli Gebze, Darıca, Çayırova, Beylikbağı, Şekerpınar ve Bayramoğlu bölgelerinde tam donanımlı mobil aracımızla yerinde profesyonel koltuk yıkama hizmeti sunuyoruz.
         </p>
-        <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-brand-cyan">
-          <a href="https://xn--zeytinykama-5zb.com" class="hover:underline">🌐 zeytinyıkama.com</a>
-          <span class="text-white/30">•</span>
-          <a href="mailto:info@xn--zeytinykama-5zb.com" class="hover:underline">✉️ info@zeytinyıkama.com</a>
+        <div class="mt-3 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-500">
+          <a href="https://xn--zeytinykama-5zb.com" class="hover:text-brand-olive">zeytinyıkama.com</a>
+          <span>•</span>
+          <a href="mailto:info@xn--zeytinykama-5zb.com" class="hover:text-brand-olive">info@zeytinyıkama.com</a>
         </div>
       </div>
 
-      <!-- Col 2: Regions -->
+      <!-- Regions -->
       <div>
-        <h4 class="font-mono text-xs uppercase tracking-widest text-brand-cyan mb-4">Servis Bölgelerimiz</h4>
-        <ul class="space-y-2 text-sm text-white/75 font-body">
-          <li>• Gebze Merkez & Mahalleleri</li>
-          <li>• Darıca & Bayramoğlu</li>
-          <li>• Çayırova & Şekerpınar</li>
-          <li>• Beylikbağı Bölgesi</li>
+        <h4 class="font-mono text-xs uppercase tracking-widest text-slate-400 font-semibold mb-3">Servis Bölgelerimiz</h4>
+        <ul class="space-y-1.5 text-sm text-slate-600 font-body">
+          <li>Gebze</li>
+          <li>Darıca & Bayramoğlu</li>
+          <li>Çayırova & Şekerpınar</li>
+          <li>Beylikbağı</li>
         </ul>
       </div>
 
-      <!-- Col 3: Contact -->
+      <!-- Contact -->
       <div>
-        <h4 class="font-mono text-xs uppercase tracking-widest text-brand-cyan mb-4">Doğrudan İletişim</h4>
-        <div class="space-y-3 text-sm">
-          <a href="tel:+905337947725" class="block bg-white/5 hover:bg-white/10 p-3 rounded-xl border border-white/10 transition-colors">
-            <span class="block text-xs text-white/60">Emrullah DAŞDEMİR</span>
-            <span class="font-mono font-bold text-brand-gold">0533 794 77 25</span>
+        <h4 class="font-mono text-xs uppercase tracking-widest text-slate-400 font-semibold mb-3">İletişim</h4>
+        <div class="space-y-2.5 text-sm">
+          <a href="tel:+905337947725" class="block bg-slate-50 hover:bg-slate-100 p-3 rounded-xl border border-slate-200 transition-colors">
+            <span class="block text-xs text-slate-500">Emrullah DAŞDEMİR</span>
+            <span class="font-mono font-bold text-brand-olive">0533 794 77 25</span>
           </a>
-          <a href="tel:+905384104324" class="block bg-white/5 hover:bg-white/10 p-3 rounded-xl border border-white/10 transition-colors">
-            <span class="block text-xs text-white/60">Mustafa KARAVİRAN</span>
-            <span class="font-mono font-bold text-brand-cyan">0538 410 43 24</span>
+          <a href="tel:+905384104324" class="block bg-slate-50 hover:bg-slate-100 p-3 rounded-xl border border-slate-200 transition-colors">
+            <span class="block text-xs text-slate-500">Mustafa KARAVİRAN</span>
+            <span class="font-mono font-bold text-brand-blue">0538 410 43 24</span>
           </a>
         </div>
       </div>
     </div>
 
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between border-t border-white/10 pt-6 gap-4">
-      <p class="text-xs font-mono text-white/50">© 2026 ZEYTİN Koltuk & Araç Koltuk Yıkama Hizmetleri. Tüm hakları saklıdır.</p>
-      <div class="flex items-center gap-4">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-          <span class="text-xs font-mono text-white/60">Mobil Araç Sahada Aktif</span>
-        </div>
+    <div class="max-w-6xl mx-auto border-t border-slate-100 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-400">
+      <p>© 2026 ZEYTİN Koltuk & Araç Koltuk Yıkama. Tüm hakları saklıdır.</p>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-brand-olive"></span>
+        <span>Haftanın 7 Günü Mobil Servis</span>
       </div>
     </div>
   </footer>
@@ -1101,25 +670,25 @@
      target="_blank"
      rel="noopener noreferrer"
      id="whatsapp-float"
-     class="hidden md:flex fixed bottom-6 right-6 z-50 items-center gap-3 bg-[#25D366] text-white pl-4 pr-5 py-3.5 rounded-pill font-heading font-bold text-sm hover:scale-105 transition-transform duration-300">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+     class="hidden md:flex fixed bottom-6 right-6 z-50 items-center gap-2.5 bg-[#25D366] text-white pl-4 pr-5 py-3 rounded-pill font-heading font-bold text-sm hover:scale-105 transition-transform duration-300">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
       <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.317 0-4.46-.758-6.194-2.04l-.432-.328-2.637.884.884-2.637-.328-.432A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
     </svg>
-    <span>WhatsApp Randevu</span>
+    <span>WhatsApp</span>
   </a>
 
-  <!-- Mobile Sticky Call & WhatsApp Bar -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-brand-primary/95 backdrop-blur-lg border-t border-white/15 p-2.5 grid grid-cols-3 gap-2 shadow-2xl">
-    <a href="tel:+905337947725" class="bg-white/10 text-white py-2.5 px-2 rounded-xl text-center flex flex-col items-center justify-center">
-      <span class="font-mono text-[10px] text-brand-gold">Emrullah Usta</span>
-      <span class="font-heading font-bold text-xs flex items-center gap-1 mt-0.5"><i data-lucide="phone" class="w-3.5 h-3.5"></i> Ara (1)</span>
+  <!-- Mobile Sticky Bottom Bar (Clean White) -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 grid grid-cols-3 gap-2 shadow-lg">
+    <a href="tel:+905337947725" class="bg-slate-50 border border-slate-200 text-brand-dark py-2 px-2 rounded-xl text-center flex flex-col items-center justify-center">
+      <span class="font-mono text-[10px] text-slate-500">Emrullah Usta</span>
+      <span class="font-heading font-bold text-xs flex items-center gap-1 mt-0.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-brand-olive"></i> Ara (1)</span>
     </a>
-    <a href="tel:+905384104324" class="bg-white/10 text-white py-2.5 px-2 rounded-xl text-center flex flex-col items-center justify-center">
-      <span class="font-mono text-[10px] text-brand-cyan">Mustafa Usta</span>
-      <span class="font-heading font-bold text-xs flex items-center gap-1 mt-0.5"><i data-lucide="phone" class="w-3.5 h-3.5"></i> Ara (2)</span>
+    <a href="tel:+905384104324" class="bg-slate-50 border border-slate-200 text-brand-dark py-2 px-2 rounded-xl text-center flex flex-col items-center justify-center">
+      <span class="font-mono text-[10px] text-slate-500">Mustafa Usta</span>
+      <span class="font-heading font-bold text-xs flex items-center gap-1 mt-0.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-brand-blue"></i> Ara (2)</span>
     </a>
-    <a href="#randevu" class="bg-[#25D366] text-white py-2.5 px-2 rounded-xl text-center flex flex-col items-center justify-center shadow-lg">
+    <a href="#randevu" class="bg-[#25D366] text-white py-2 px-2 rounded-xl text-center flex flex-col items-center justify-center">
       <span class="font-mono text-[10px] text-white/90">Hızlı Mesaj</span>
       <span class="font-heading font-extrabold text-xs flex items-center gap-1 mt-0.5"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp</span>
     </a>
@@ -1128,27 +697,7 @@
   <script>
     lucide.createIcons();
 
-    // Navbar morph on scroll
-    const navbar = document.getElementById('navbar');
-    const heroSection = document.getElementById('hero');
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          navbar.classList.remove('navbar-scrolled');
-          navbar.classList.add('navbar-transparent');
-          navbar.classList.replace('top-3', 'top-10');
-        } else {
-          navbar.classList.remove('navbar-transparent');
-          navbar.classList.add('navbar-scrolled');
-          navbar.classList.replace('top-10', 'top-3');
-        }
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(heroSection);
-
-    // Interactive Before / After Slider Logic
+    // Before / After Slider Logic
     const baContainer = document.getElementById('ba-container');
     const baBeforeLayer = document.getElementById('ba-before-layer');
     const baBeforeImg = document.getElementById('ba-before-img');
@@ -1175,7 +724,6 @@
       baContainer.addEventListener('mousedown', (e) => { isDragging = true; moveSlider(e.clientX); });
       window.addEventListener('mouseup', () => { isDragging = false; });
       window.addEventListener('mousemove', (e) => { if (isDragging) moveSlider(e.clientX); });
-
       baContainer.addEventListener('touchstart', (e) => { isDragging = true; moveSlider(e.touches[0].clientX); }, { passive: true });
       window.addEventListener('touchend', () => { isDragging = false; });
       window.addEventListener('touchmove', (e) => { if (isDragging) moveSlider(e.touches[0].clientX); }, { passive: true });
@@ -1219,98 +767,14 @@
       window.open(url, '_blank');
     }
 
-    // GSAP Animations
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      heroTl
-        .from('.hero-badge', { y: 20, opacity: 0, duration: 0.6 })
-        .from('.hero-line-1', { y: 40, opacity: 0, duration: 0.8 }, '-=0.3')
-        .from('.hero-line-2', { y: 60, opacity: 0, duration: 1 }, '-=0.4')
-        .from('.hero-subtitle', { y: 30, opacity: 0, duration: 0.6 }, '-=0.5')
-        .from('.hero-cta', { y: 20, opacity: 0, duration: 0.5 }, '-=0.3')
-        .from('.hero-stats > *', { y: 20, opacity: 0, stagger: 0.1, duration: 0.4 }, '-=0.2');
-
-      gsap.from('.feature-card', {
-        y: 60,
-        opacity: 0,
-        stagger: 0.15,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '#teknoloji',
-          start: 'top 80%',
-        }
-      });
-
-      // Diagnostic Shuffler Logic
-      const items = gsap.utils.toArray('.shuffler-item');
-      if (items.length > 0) {
-        setInterval(() => {
-          const parent = items[0].parentNode;
-          const currentItems = Array.from(parent.querySelectorAll('.shuffler-item'));
-          parent.appendChild(currentItems[0]);
-
-          const newItems = Array.from(parent.querySelectorAll('.shuffler-item'));
-          newItems.forEach((el, index) => {
-            if (index === 0) {
-              el.className = 'shuffler-item absolute inset-0 bg-brand-bg border border-brand-blue/20 rounded-xl p-4 shadow-sm z-30 translate-y-0 scale-100 opacity-100 transition-all duration-500';
-            } else if (index === 1) {
-              el.className = 'shuffler-item absolute inset-0 bg-brand-bg border border-brand-blue/20 rounded-xl p-4 shadow-sm z-20 translate-y-3 scale-[0.95] opacity-60 transition-all duration-500';
-            } else {
-              el.className = 'shuffler-item absolute inset-0 bg-brand-bg border border-brand-blue/20 rounded-xl p-4 shadow-sm z-10 translate-y-6 scale-[0.9] opacity-30 transition-all duration-500';
-            }
-          });
-        }, 3000);
-      }
-
-      // Status Grid Animation
-      const cells = document.querySelectorAll('.grid-cell.highlight');
-      if (cells.length > 0) {
-        gsap.to(cells, {
-          backgroundColor: '#0284C7',
-          opacity: 0.85,
-          duration: 1,
-          stagger: {
-            each: 0.15,
-            yoyo: true,
-            repeat: -1
-          },
-          ease: 'power1.inOut'
-        });
-      }
+    // Subtle entrance animation
+    gsap.from('.hero-fade', {
+      y: 24,
+      opacity: 0,
+      stagger: 0.12,
+      duration: 0.7,
+      ease: 'power3.out'
     });
-
-    // Telemetry Typewriter Logic
-    const phrases = [
-      "Gebze Merkez: 3+3+1+1 Ev Koltuk Takımı derinlemesine yıkandı.",
-      "Darıca & Bayramoğlu: Mobil koltuk yıkama aracımız randevuya hazır.",
-      "Çayırova & Şekerpınar: Oto galeri 5 araç koltuk yıkaması tamamlandı.",
-      "Beylikbağı: L Koltuk ve antibakteriyel yatak yıkama aktif."
-    ];
-    const twEl = document.getElementById('typewriter-text');
-    if (twEl) {
-      let sleepTime = 65;
-      let curPhraseIndex = 0;
-      const writeLoop = async () => {
-        while (true) {
-          let curWord = phrases[curPhraseIndex];
-          for (let i = 0; i < curWord.length; i++) {
-            twEl.innerText = curWord.substring(0, i + 1);
-            await new Promise((r) => setTimeout(r, sleepTime));
-          }
-          await new Promise((r) => setTimeout(r, 2200));
-          for (let i = curWord.length; i > 0; i--) {
-            twEl.innerText = curWord.substring(0, i - 1);
-            await new Promise((r) => setTimeout(r, 30));
-          }
-          await new Promise((r) => setTimeout(r, 400));
-          curPhraseIndex = (curPhraseIndex + 1) % phrases.length;
-        }
-      };
-      writeLoop();
-    }
   </script>
 </body>
 </html>
