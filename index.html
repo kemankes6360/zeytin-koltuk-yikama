@@ -909,27 +909,27 @@
     const FEE_PER_EXTRA_KM = 25;
     const MIN_SERVICE_ORDER = 1000;
 
-    // Detailed 4-category catalog (Kocaeli / Gebze 2026 Premium Quality Pricing)
+    // Detailed 4-category catalog with 100% matched natural-daylight photographs
     const CATALOG = [
       // 1. EV KOLTUKLARI
       { id: 'koltuk_takimi', cat: 'koltuk', name: '3+3+1+1 Koltuk Takımı', desc: 'Tam takım derin vakumlu yıkama', price: 2400, img: 'gorsel-ev-koltuk.jpg', qty: 1 },
       { id: 'koltuk_3211', cat: 'koltuk', name: '3+2+1+1 Koltuk Takımı', desc: 'Orta boy komple oturma grubu', price: 2200, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
       { id: 'l_koltuk', cat: 'koltuk', name: 'L / Köşe Koltuk (Standart)', desc: 'Minderler dahil komple yıkama', price: 2000, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
-      { id: 'u_koltuk', cat: 'koltuk', name: 'Büyük / U Köşe Koltuk', desc: 'Geniş modüler köşe takımı', price: 2800, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
-      { id: 'chester_takim', cat: 'koltuk', name: 'Chester / Avangard Takım', desc: 'Düğmeli & hassas kumaş işçiliği', price: 3200, img: 'gorsel-gercek-fark.jpg', qty: 0 },
+      { id: 'u_koltuk', cat: 'koltuk', name: 'Büyük / U Köşe Koltuk', desc: 'Geniş modüler köşe takımı', price: 2800, img: 'gorsel-gercek-fark.jpg', qty: 0 },
+      { id: 'chester_takim', cat: 'koltuk', name: 'Chester / Avangard Takım', desc: 'Düğmeli & hassas kumaş işçiliği', price: 3200, img: 'gorsel-chester.jpg', qty: 0 },
       { id: 'uclu_kanepe', cat: 'koltuk', name: 'Üçlü Kanepe / Çekyat', desc: 'Tek parça 3 kişilik kanepe', price: 850, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
-      { id: 'ikili_kanepe', cat: 'koltuk', name: 'İkili Kanepe (Tek Parça)', desc: 'Tek parça 2 kişilik koltuk', price: 650, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
+      { id: 'ikili_kanepe', cat: 'koltuk', name: 'İkili Kanepe (Tek Parça)', desc: 'Tek parça 2 kişilik koltuk', price: 650, img: 'gorsel-gercek-fark.jpg', qty: 0 },
       { id: 'berjer_cekyat', cat: 'koltuk', name: 'Tekli Berjer / Dinlenme', desc: 'Tüylendirmeyen yumuşak fırça', price: 500, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
-      { id: 'puf_bench', cat: 'koltuk', name: 'Puf / Ayak Uzatma Pufu', desc: 'Kumaş puf & bench yıkama', price: 250, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
-      { id: 'kirlent', cat: 'koltuk', name: 'Ekstra Kırlent / Yastık', desc: 'Koltuk yastığı (adet)', price: 100, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
+      { id: 'puf_bench', cat: 'koltuk', name: 'Puf / Ayak Uzatma Pufu', desc: 'Kumaş puf & bench yıkama', price: 250, img: 'gorsel-puf.jpg', qty: 0 },
+      { id: 'kirlent', cat: 'koltuk', name: 'Ekstra Kırlent / Yastık', desc: 'Koltuk yastığı (adet)', price: 100, img: 'gorsel-kirlent.jpg', qty: 0 },
 
       // 2. SANDALYELER & KAFE / OFİS
-      { id: 'sandalye_oturum', cat: 'sandalye', name: 'Yemek Sandalyesi (Oturum)', desc: 'Sadece kumaş oturum kısmı', price: 140, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
-      { id: 'sandalye_tam', cat: 'sandalye', name: 'Yemek Sandalyesi (Tam Kumaş)', desc: 'Oturum + sırt komple yıkama', price: 190, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
+      { id: 'sandalye_oturum', cat: 'sandalye', name: 'Yemek Sandalyesi (Oturum)', desc: 'Sadece kumaş oturum kısmı', price: 140, img: 'gorsel-yemek-sandalye.jpg', qty: 0 },
+      { id: 'sandalye_tam', cat: 'sandalye', name: 'Yemek Sandalyesi (Tam Kumaş)', desc: 'Oturum + sırt komple yıkama', price: 190, img: 'gorsel-yemek-sandalye.jpg', qty: 0 },
       { id: 'sandalye_kollu', cat: 'sandalye', name: 'Kollu Salon Sandalyesi', desc: 'Büyük kollu yemek sandalyesi', price: 240, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
-      { id: 'bar_sandalye', cat: 'sandalye', name: 'Bar Sandalyesi (Kumaş)', desc: 'Yüksek kumaş bar sandalyesi', price: 180, img: 'gorsel-kafe-ofis.jpg', qty: 0 },
-      { id: 'ofis_sandalye', cat: 'sandalye', name: 'Ofis Çalışma Sandalyesi', desc: 'Fileli / kumaş ofis koltuğu', price: 250, img: 'gorsel-kafe-ofis.jpg', qty: 0 },
-      { id: 'makam_koltugu', cat: 'sandalye', name: 'Makam / Yönetici Koltuğu', desc: 'Büyük boy yönetici koltuğu', price: 450, img: 'gorsel-kafe-ofis.jpg', qty: 0 },
+      { id: 'bar_sandalye', cat: 'sandalye', name: 'Bar Sandalyesi (Kumaş)', desc: 'Yüksek kumaş bar sandalyesi', price: 180, img: 'gorsel-bar-sandalye.jpg', qty: 0 },
+      { id: 'ofis_sandalye', cat: 'sandalye', name: 'Ofis Çalışma Sandalyesi', desc: 'Fileli / kumaş ofis koltuğu', price: 250, img: 'gorsel-ofis-sandalye.jpg', qty: 0 },
+      { id: 'makam_koltugu', cat: 'sandalye', name: 'Makam / Yönetici Koltuğu', desc: 'Büyük boy yönetici koltuğu', price: 450, img: 'gorsel-ofis-sandalye.jpg', qty: 0 },
       { id: 'kafe_loca', cat: 'sandalye', name: 'Kafe Loca / Sedir (Metre)', desc: 'Restoran/kafe sedir (1 metre)', price: 400, img: 'gorsel-kafe-ofis.jpg', qty: 0 },
       { id: 'kafe_sandalye', cat: 'sandalye', name: 'Kafe Sandalyesi (Toplu)', desc: 'Esnaf toplu sandalye (adet)', price: 170, img: 'gorsel-kafe-ofis.jpg', qty: 0 },
 
@@ -939,7 +939,7 @@
       { id: 'suv_ticari', cat: 'arac', name: 'SUV / 7 Kişilik Araç', desc: 'Geniş aile / 3 sıra koltuk', price: 2600, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
       { id: 'hafif_ticari', cat: 'arac', name: 'Hafif Ticari Araç', desc: 'Doblo, Courier, Caddy vb.', price: 2200, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
       { id: 'minibus_koltuk', cat: 'arac', name: 'Minibüs / Servis (Koltuk Başı)', desc: 'Toplu servis aracı (adet)', price: 250, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
-      { id: 'bebek_oto', cat: 'arac', name: 'Bebek Oto Koltuğu / Puset', desc: 'Bebek dostu antibakteriyel yıkama', price: 450, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
+      { id: 'bebek_oto', cat: 'arac', name: 'Bebek Oto Koltuğu / Puset', desc: 'Bebek dostu antibakteriyel yıkama', price: 450, img: 'gorsel-bebek-koltuk.jpg', qty: 0 },
 
       // 4. YATAK, BAZA & YERİNDE HALI
       { id: 'cift_yatak_tek', cat: 'yatak', name: 'Çift Kişilik Yatak (Tek Yüz)', desc: 'Üst yüzey derin vakum & leke', price: 850, img: 'gorsel-yatak-yikama.jpg', qty: 0 },
@@ -947,7 +947,7 @@
       { id: 'tek_yatak_tek', cat: 'yatak', name: 'Tek Kişilik Yatak (Tek Yüz)', desc: 'Üst yüzey derin hijyen', price: 550, img: 'gorsel-yatak-yikama.jpg', qty: 0 },
       { id: 'tek_yatak', cat: 'yatak', name: 'Tek Kişilik Yatak (Çift Yüz)', desc: 'İki yüz + sarı leke bakımı', price: 800, img: 'gorsel-yatak-yikama.jpg', qty: 0 },
       { id: 'baza_baslik', cat: 'yatak', name: 'Kumaş Baza Başlığı & Kenarı', desc: 'Yatak başlığı derin yıkama', price: 500, img: 'gorsel-yatak-yikama.jpg', qty: 0 },
-      { id: 'yerinde_hali', cat: 'yatak', name: 'Yerinde Halı Yıkama (m²)', desc: 'Kaldırmadan yerinde vakum (m²)', price: 150, img: 'gorsel-gercek-fark.jpg', qty: 0 },
+      { id: 'yerinde_hali', cat: 'yatak', name: 'Yerinde Halı Yıkama (m²)', desc: 'Kaldırmadan yerinde vakum (m²)', price: 150, img: 'gorsel-yerinde-hali.jpg', qty: 0 },
     ];
 
     let activeCategory = 'koltuk';
@@ -1271,7 +1271,7 @@
         const card = document.createElement('div');
         card.className = `calc-card border border-slate-200 rounded-2xl p-3 flex items-center gap-3 transition-all ${activeClass}`;
         card.innerHTML = `
-          ${getItemVisual(item.id)}
+          <img src="${item.img}" alt="${item.name}" onclick="openLightbox('${item.img}', '${item.name}')" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-slate-200/80 cursor-zoom-in hover:opacity-90 transition-opacity" />
           <div class="flex-1 min-w-0">
             <p class="font-heading font-bold text-xs sm:text-sm text-brand-dark leading-tight">${item.name}</p>
             <p class="text-[11px] text-slate-500 truncate mt-0.5">${item.desc}</p>
