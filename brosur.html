@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZEYTİN Koltuk Yıkama — Kampanyalı A5 Önlü Arkalı Broşür</title>
+  <link rel="icon" type="image/jpeg" href="logo-ikon.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: #E2E8F0;
+      color: #1E293B;
+    }
+
+    /* Exact A5 Portrait Aspect Ratio (148mm x 210mm -> 560px x 794px on screen; 3x PNG = 1680x2382px Print Ready!) */
+    .flyer-page {
+      width: 560px;
+      height: 794px;
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(15, 23, 42, 0.14);
+      border-radius: 14px;
+      border: 1px solid #CBD5E1;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .qr-box canvas {
+      display: none !important;
+    }
+    .qr-box img {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    @media (max-width: 610px) {
+      .flyer-scale-wrap {
+        transform: scale(0.62);
+        transform-origin: top center;
+        margin-bottom: -290px;
+      }
+    }
+
+    /* Exact A5 Print Setup for Print Shops (Matbaa) */
+    @media print {
+      @page {
+        size: 148mm 210mm;
+        margin: 0;
+      }
+      body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-stack {
+        display: block !important;
+        padding: 0 !important;
+        gap: 0 !important;
+      }
+      .flyer-scale-wrap {
+        transform: none !important;
+        margin: 0 !important;
+        page-break-after: always;
+      }
+      .flyer-page {
+        width: 148mm !important;
+        height: 210mm !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-7 px-4">
+
+  <!-- Top Controls (Hidden on Print) -->
+  <div class="no-print max-w-6xl mx-auto mb-7">
+    <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl overflow-hidden border border-slate-100 shrink-0">
+          <img src="logo-ikon.jpg" alt="Zeytin" class="w-full h-full object-cover scale-[1.55]" />
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-slate-900" style="font-family:'Plus Jakarta Sans',sans-serif;">ZEYTİN Koltuk Yıkama — A5 Önlü Arkalı Kampanya Broşürü</h1>
+          <p class="text-xs text-slate-500">Matbaa baskısı (148×210 mm A5) ve WhatsApp / Instagram paylaşımı için yüksek çözünürlükte hazırdır.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" onclick="downloadFlyerPng('flyer-front', 'ZEYTIN-Brosur-On-Yuz.png')" class="bg-[#4D7C0F] hover:bg-[#3F6212] text-white px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm">
+          <i data-lucide="download" class="w-4 h-4"></i> Ön Yüz PNG İndir
+        </button>
+        <button type="button" onclick="downloadFlyerPng('flyer-back', 'ZEYTIN-Brosur-Arka-Yuz.png')" class="bg-[#0284C7] hover:bg-[#0369A1] text-white px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm">
+          <i data-lucide="download" class="w-4 h-4"></i> Arka Yüz PNG İndir
+        </button>
+        <button type="button" onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm">
+          <i data-lucide="printer" class="w-4 h-4"></i> Matbaa A5 PDF / Yazdır
+        </button>
+        <a href="kartvizit.html" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-1.5 transition-colors">
+          Kartvizit
+        </a>
+        <a href="index.html" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-1.5 transition-colors">
+          Web Sitesi
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two A5 Brochure Pages Side by Side -->
+  <div class="print-stack max-w-[1220px] mx-auto flex flex-col xl:flex-row items-center justify-center gap-8">
+
+    <!-- ==================== ÖN YÜZ (FRONT A5) ==================== -->
+    <div class="flex flex-col items-center">
+      <span class="no-print text-xs font-mono uppercase tracking-widest text-slate-500 font-bold mb-2.5">BROŞÜR ÖN YÜZ (A5 — 148 × 210 mm)</span>
+      <div class="flyer-scale-wrap">
+        <div id="flyer-front" class="flyer-page">
+          <!-- Top Brand Accent Bar -->
+          <div class="h-2.5 w-full flex shrink-0">
+            <div class="w-2/3 bg-[#4D7C0F]"></div>
+            <div class="w-1/3 bg-[#0284C7]"></div>
+          </div>
+
+          <!-- Header Row: Logo + Free Service Pill -->
+          <div class="px-7 pt-4 pb-2 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-12 h-12 rounded-2xl overflow-hidden border border-slate-200 bg-white shrink-0">
+                <img src="logo-ikon.jpg" alt="Zeytin Logo" class="w-full h-full object-cover scale-[1.55]" />
+              </div>
+              <div>
+                <span class="block font-extrabold text-2xl tracking-tight text-slate-900 leading-none" style="font-family:'Plus Jakarta Sans',sans-serif;">ZEYTİN</span>
+                <span class="block text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#4D7C0F] mt-0.5">Koltuk & Araç Yıkama</span>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="inline-block bg-lime-50 border border-lime-300 text-[#3F6212] text-[10px] font-mono font-bold px-3 py-1 rounded-full">
+                GEBZE İÇİ ÜCRETSİZ SERVİS
+              </span>
+              <span class="block text-[10px] text-slate-500 mt-1 font-medium">Darıca • Çayırova • Beylikbağı • Şekerpınar • Bayramoğlu</span>
+            </div>
+          </div>
+
+          <!-- Eye-Catching Headline -->
+          <div class="px-7 pt-1 pb-2 text-center">
+            <h2 class="text-[27px] font-extrabold text-slate-900 leading-[1.12] tracking-tight" style="font-family:'Plus Jakarta Sans',sans-serif;">
+              Koltuklarınız <span class="text-[#4D7C0F]">İlk Günkü Gibi</span> Tertemiz Olsun!
+            </h2>
+            <p class="text-[12.5px] text-slate-600 mt-1.5">
+              Eşya taşıma yok, oto kuaförde sıra bekleme yok. Tam donanımlı mobil aracımızla <strong>kapınıza gelip gözünüzün önünde yıkıyoruz.</strong>
+            </p>
+          </div>
+
+          <!-- Real Before/After + Action Visual Strip -->
+          <div class="px-7 py-2 grid grid-cols-12 gap-2.5">
+            <div class="col-span-7 relative rounded-2xl overflow-hidden border border-slate-200 h-[178px] shadow-sm">
+              <img src="gorsel-gercek-fark.jpg" alt="Gerçek Vakum Farkı" class="w-full h-full object-cover" />
+              <span class="absolute top-2 left-2 bg-slate-900/85 text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded-full">ÖNCESİ</span>
+              <span class="absolute top-2 right-2 bg-[#4D7C0F] text-white text-[9px] font-mono font-bold px-2 py-0.5 rounded-full">SONRASI</span>
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/85 to-transparent px-3 py-2 text-white">
+                <span class="text-[10.5px] font-bold block leading-tight">Süngerin Dibindeki Kiri Çeken Çift Motor Vakum</span>
+              </div>
+            </div>
+            <div class="col-span-5 flex flex-col gap-2.5 h-[178px]">
+              <div class="relative rounded-2xl overflow-hidden border border-slate-200 flex-1 shadow-sm">
+                <img src="gorsel-ev-koltuk.jpg" alt="Ev Koltuk Yıkama" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1.5 left-2 bg-white/95 text-slate-900 text-[9px] font-bold px-2 py-0.5 rounded-full">Ev Koltuk & L Koltuk</span>
+              </div>
+              <div class="relative rounded-2xl overflow-hidden border border-slate-200 flex-1 shadow-sm">
+                <img src="gorsel-arac-koltuk.jpg" alt="Araç Koltuk Yıkama" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1.5 left-2 bg-white/95 text-[#0284C7] text-[9px] font-bold px-2 py-0.5 rounded-full">Kapınızda Araç Koltuk</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CAMPAIGN HIGHLIGHTS BOXES (Magnetic Offers) -->
+          <div class="px-7 py-2">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-mono font-extrabold uppercase tracking-widest text-[#4D7C0F] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#4D7C0F]"></span>
+                AÇILIŞA ÖZEL FIRSAT KAMPANYALARI
+              </span>
+              <span class="text-[10px] font-mono font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Sınırlı Süre</span>
+            </div>
+
+            <div class="space-y-2">
+              <!-- Campaign 1 -->
+              <div class="bg-[#F7FEE7] border-2 border-[#4D7C0F]/40 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+                <div>
+                  <span class="inline-block text-[9px] font-mono font-bold uppercase text-white bg-[#4D7C0F] px-2 py-0.5 rounded-full mb-0.5">EN ÇOK TERCİH EDİLEN</span>
+                  <h3 class="font-extrabold text-sm text-slate-900 leading-tight" style="font-family:'Plus Jakarta Sans',sans-serif;">
+                    Ev Koltuğu + Araç Koltuğu Aynı Gün Paketi
+                  </h3>
+                  <p class="text-[11px] text-slate-600">Evinizin koltuklarıyla birlikte aracınızın koltuklarını aynı gün yıkatın!</p>
+                </div>
+                <div class="bg-[#4D7C0F] text-white rounded-xl px-3 py-2 text-center shrink-0">
+                  <span class="block text-base font-extrabold leading-none" style="font-family:'IBM Plex Mono',monospace;">500 TL</span>
+                  <span class="block text-[9px] font-mono uppercase mt-0.5">İNDİRİM</span>
+                </div>
+              </div>
+
+              <!-- Campaign 2 -->
+              <div class="bg-sky-50/70 border border-sky-200 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-extrabold text-[13.5px] text-slate-900 leading-tight" style="font-family:'Plus Jakarta Sans',sans-serif;">
+                    Koltuk Takımı Yıkatana Yemek Sandalyeleri
+                  </h3>
+                  <p class="text-[11px] text-slate-600">3+3+1+1 veya L koltuk yıkamasına ek 4–6 adet yemek sandalyesinde dev fırsat.</p>
+                </div>
+                <div class="bg-[#0284C7] text-white rounded-xl px-3 py-2 text-center shrink-0">
+                  <span class="block text-base font-extrabold leading-none" style="font-family:'IBM Plex Mono',monospace;">%50</span>
+                  <span class="block text-[9px] font-mono uppercase mt-0.5">İNDİRİM</span>
+                </div>
+              </div>
+
+              <!-- Campaign 3 -->
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2 flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-bold text-[13px] text-slate-900 leading-tight" style="font-family:'Plus Jakarta Sans',sans-serif;">
+                    Komşuyla Aynı Gün Randevu & Antibakteriyel Koku Hediyesi
+                  </h3>
+                  <p class="text-[10.5px] text-slate-600">Aynı apartman/siteden 2 daire birlikte randevu aldığında <strong>ekstra %10 indirim</strong> + koku bakımı hediye!</p>
+                </div>
+                <span class="text-xs font-mono font-extrabold text-[#4D7C0F] bg-white border border-lime-300 px-2.5 py-1.5 rounded-xl shrink-0">HEDİYE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Contact + Scannable QR CTA Bar -->
+          <div class="mx-6 mb-5 mt-1 bg-[#1E293B] text-white rounded-2xl px-5 py-3.5 flex items-center justify-between gap-4">
+            <div>
+              <span class="text-[9.5px] font-mono uppercase tracking-widest text-lime-300 font-bold block">HEMEN ARAYIN VEYA WHATSAPP'TAN YAZIN</span>
+              <p class="text-2xl font-extrabold tracking-tight text-white leading-tight mt-0.5" style="font-family:'IBM Plex Mono',monospace;">
+                0538 410 43 24
+              </p>
+              <p class="text-[11px] text-slate-300 mt-0.5">
+                <strong>Mustafa KARAVİRAN</strong> • <span class="text-sky-300 font-mono">zeytinyıkama.com</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-2.5 bg-white text-slate-900 rounded-xl p-2 shrink-0">
+              <div id="qr-flyer-front" class="qr-box w-[62px] h-[62px] bg-white"></div>
+              <div class="pr-1 max-w-[76px]">
+                <span class="block text-[9.5px] font-extrabold leading-tight text-slate-900">QR OKUTUN</span>
+                <span class="block text-[8.5px] font-semibold text-[#4D7C0F] leading-tight mt-0.5">30 Saniyede Fiyat Hesapla</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ARKA YÜZ (BACK A5) ==================== -->
+    <div class="flex flex-col items-center">
+      <span class="no-print text-xs font-mono uppercase tracking-widest text-slate-500 font-bold mb-2.5">BROŞÜR ARKA YÜZ (A5 — 148 × 210 mm)</span>
+      <div class="flyer-scale-wrap">
+        <div id="flyer-back" class="flyer-page">
+          <!-- Top Accent Bar -->
+          <div class="h-2.5 w-full flex shrink-0">
+            <div class="w-1/3 bg-[#0284C7]"></div>
+            <div class="w-2/3 bg-[#4D7C0F]"></div>
+          </div>
+
+          <!-- Quality Manifesto Top Banner -->
+          <div class="px-7 pt-5 pb-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0284C7] block">NEDEN ZEYTİN KOLTUK YIKAMA?</span>
+              <h2 class="text-lg font-extrabold text-slate-900 leading-tight mt-1" style="font-family:'Plus Jakarta Sans',sans-serif;">
+                Ucuz Yıkama Koltuğunuzu Eskitir — Biz Gerçek Derin Hijyen Sunuyoruz!
+              </h2>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">
+                Sıradan ucuz yıkamalarda kir süngerin dibine itilir, ağır kimyasallar kumaşı yakar ve koltuk koku yapar. <strong>ZEYTİN</strong> olarak birinci sınıf ekipmanla uzun ömürlü temizlik garantisi veriyoruz:
+              </p>
+              <div class="grid grid-cols-3 gap-2 mt-3">
+                <div class="bg-white border border-slate-200 rounded-xl p-2 text-center">
+                  <span class="block text-[11px] font-extrabold text-[#4D7C0F]">Bitkisel İlaç</span>
+                  <span class="block text-[9.5px] text-slate-500 mt-0.5">Bebek & evcil hayvan dostu</span>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-2 text-center">
+                  <span class="block text-[11px] font-extrabold text-[#0284C7]">%95 Vakum</span>
+                  <span class="block text-[9.5px] text-slate-500 mt-0.5">2–4 saatte hızlı kuruma</span>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-2 text-center">
+                  <span class="block text-[11px] font-extrabold text-slate-900">Sıfır Islaklık</span>
+                  <span class="block text-[9.5px] text-slate-500 mt-0.5">Parkeleriniz kirlenmez</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6-Photo Service Showcase Grid -->
+          <div class="px-7 py-1">
+            <h3 class="text-xs font-mono font-bold uppercase tracking-widest text-[#4D7C0F] mb-2.5">YERİNDE YIKAMA HİZMETLERİMİZ</h3>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
+                <img src="gorsel-ev-koltuk.jpg" alt="Ev Koltuk" class="w-full h-[82px] object-cover" />
+                <div class="p-1.5 text-center">
+                  <span class="block text-[10.5px] font-bold text-slate-900 leading-tight">Ev Koltuk & L Koltuk</span>
+                  <span class="block text-[9px] text-slate-500">Takım, Chester, Berjer</span>
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
+                <img src="gorsel-arac-koltuk.jpg" alt="Araç Koltuk" class="w-full h-[82px] object-cover" />
+                <div class="p-1.5 text-center">
+                  <span class="block text-[10.5px] font-bold text-slate-900 leading-tight">Araç Koltuk Yıkama</span>
+                  <span class="block text-[9px] text-slate-500">Binek, SUV, Ticari</span>
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
+                <img src="gorsel-yemek-sandalye.jpg" alt="Yemek Sandalyesi" class="w-full h-[82px] object-cover" />
+                <div class="p-1.5 text-center">
+                  <span class="block text-[10.5px] font-bold text-slate-900 leading-tight">Yemek & Ofis Sandalyesi</span>
+                  <span class="block text-[9px] text-slate-500">Oturum, Sırt, Makam</span>
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
+                <img src="gorsel-yatak-yikama.jpg" alt="Yatak Yıkama" class="w-full h-[82px] object-cover" />
+                <div class="p-1.5 text-center">
+                  <span class="block text-[10.5px] font-bold text-slate-900 leading-tight">Yatak & Baza Hijyeni</span>
+                  <span class="block text-[9px] text-slate-500">Sarı leke & akar çekimi</span>
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
+                <img src="gorsel-bebek-koltuk.jpg" alt="Bebek Oto Koltuğu" class="w-full h-[82px] object-cover" />
+                <div class="p-1.5 text-center">
+                  <span class="block text-[10.5px] font-bold text-slate-900 leading-tight">Bebek Oto Koltuğu</span>
+                  <span class="block text-[9px] text-slate-500">Puset & antibakteriyel</span>
+                </div>
+              </div>
+              <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
+                <img src="gorsel-kafe-ofis.jpg" alt="Kafe ve Ofis" class="w-full h-[82px] object-cover" />
+                <div class="p-1.5 text-center">
+                  <span class="block text-[10.5px] font-bold text-slate-900 leading-tight">Kafe, Loca & Galeri</span>
+                  <span class="block text-[9px] text-slate-500">Toplu esnaf hizmeti</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Special Corporate / Local Business Offer -->
+          <div class="px-7 py-2">
+            <div class="bg-[#F7FEE7] border border-lime-300 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[9.5px] font-mono font-bold uppercase text-[#4D7C0F]">ESNAF • OTO GALERİ • KAFE • OFİS ÖZEL</span>
+                <p class="text-[12.5px] font-extrabold text-slate-900 mt-0.5">
+                  3+ Araç veya Toplu Sandalye/Loca Yıkamalarında <span class="text-[#4D7C0F]">%20 KURUMSAL İNDİRİM!</span>
+                </p>
+                <p class="text-[10.5px] text-slate-600">İşletmenizin çalışma düzenini bozmadan kapanış sonrası veya hafta sonu yerinde servis.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Big Online Price Calculator QR Card + Contact Footer -->
+          <div class="px-7 pb-4 pt-1">
+            <div class="border-2 border-slate-200 rounded-2xl p-3.5 flex items-center justify-between gap-4 bg-white">
+              <div class="flex items-center gap-3.5">
+                <div id="qr-flyer-back" class="qr-box w-[86px] h-[86px] p-1 bg-white border border-slate-200 rounded-xl shrink-0"></div>
+                <div>
+                  <span class="inline-block text-[9px] font-mono font-bold uppercase bg-sky-50 text-[#0284C7] border border-sky-200 px-2 py-0.5 rounded-full">ONLINE FİYAT HESAPLAYICI</span>
+                  <h4 class="font-extrabold text-sm text-slate-900 mt-1 leading-tight" style="font-family:'Plus Jakarta Sans',sans-serif;">
+                    Kendi Fiyatınızı 30 Saniyede Hesaplayın!
+                  </h4>
+                  <p class="text-[10.5px] text-slate-600 mt-0.5 leading-snug">
+                    Telefon kameranızı QR koda tutun; koltuk/sandalye adedini ve konumunuzu seçip net teklifinizi anında görün.
+                  </p>
+                </div>
+              </div>
+              <div class="text-right shrink-0 border-l border-slate-100 pl-3">
+                <img src="logo-tam.jpg" alt="ZEYTİN" class="w-20 h-auto mx-auto" />
+                <p class="text-xs font-extrabold text-[#4D7C0F] mt-1" style="font-family:'IBM Plex Mono',monospace;">0538 410 43 24</p>
+                <p class="text-[9.5px] font-mono text-slate-500">zeytinyıkama.com</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Dark Region Bar -->
+          <div class="px-7 py-2.5 bg-[#1E293B] text-white flex items-center justify-between text-[10px] font-mono shrink-0">
+            <span>📍 Gebze • Darıca • Çayırova • Beylikbağı • Şekerpınar • Bayramoğlu</span>
+            <span class="text-lime-300 font-bold">7 GÜN AKTİF</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    new QRCode(document.getElementById('qr-flyer-front'), {
+      text: 'https://xn--zeytinykama-5zb.com/#fiyat-hesapla',
+      width: 240,
+      height: 240,
+      colorDark: '#1E293B',
+      colorLight: '#FFFFFF',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    new QRCode(document.getElementById('qr-flyer-back'), {
+      text: 'https://xn--zeytinykama-5zb.com/#fiyat-hesapla',
+      width: 280,
+      height: 280,
+      colorDark: '#1E293B',
+      colorLight: '#FFFFFF',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    async function downloadFlyerPng(elementId, filename) {
+      const node = document.getElementById(elementId);
+      try {
+        const dataUrl = await htmlToImage.toPng(node, {
+          pixelRatio: 3,
+          backgroundColor: '#FFFFFF',
+          cacheBust: true
+        });
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = dataUrl;
+        link.click();
+      } catch (err) {
+        alert('PNG indirilemedi. Lütfen "Matbaa A5 PDF / Yazdır" butonunu kullanın.');
+      }
+    }
+  </script>
+</body>
+</html>
