@@ -125,6 +125,18 @@
       box-shadow: 0 4px 18px rgba(77, 124, 15, 0.12);
     }
 
+    .cat-tab {
+      background-color: #F8FAFC;
+      color: #475569;
+      border-color: #E2E8F0;
+    }
+    .cat-tab.active-tab {
+      background-color: #4D7C0F;
+      color: #FFFFFF;
+      border-color: #4D7C0F;
+      box-shadow: 0 4px 12px rgba(77, 124, 15, 0.22);
+    }
+
     #whatsapp-float {
       animation: wp-pulse 2.2s infinite;
     }
@@ -296,44 +308,94 @@
         <!-- LEFT SIDE: Visual Service Selector + Stain Level + Customer Photo Upload (8 Cols) -->
         <div class="lg:col-span-8 space-y-6">
 
-          <!-- Step 1: Visual Product Cards -->
-          <div class="bg-white rounded-card p-6 border border-slate-200 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
+          <!-- Step 1: Categorized Visual Product Cards -->
+          <div class="bg-white rounded-card p-5 sm:p-6 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h3 class="font-heading font-bold text-base text-brand-dark flex items-center gap-2">
                 <span class="w-6 h-6 rounded-full bg-brand-olive text-white text-xs font-mono flex items-center justify-center">1</span>
-                Yıkatmak İstediğiniz Eşyaları Seçin
+                Kategori Seçin & Adetleri Belirleyin
               </h3>
-              <button type="button" onclick="resetCalculator()" class="text-xs font-mono text-slate-400 hover:text-brand-dark underline">Seçimi Sıfırla</button>
+              <button type="button" onclick="resetCalculator()" class="text-xs font-mono text-slate-400 hover:text-brand-dark underline">Tüm Seçimleri Sıfırla</button>
             </div>
 
-            <div id="calc-items-grid" class="grid sm:grid-cols-2 gap-3.5">
+            <!-- 4 Category Tabs -->
+            <div id="cat-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
+              <button type="button" onclick="switchCategory('koltuk')" data-cat="koltuk" class="cat-tab active-tab px-3 py-2.5 rounded-xl border font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                <span>🛋️ Ev Koltukları</span>
+                <span id="badge-koltuk" class="hidden bg-white/25 text-[10px] font-mono px-1.5 py-0.5 rounded-full">0</span>
+              </button>
+              <button type="button" onclick="switchCategory('sandalye')" data-cat="sandalye" class="cat-tab px-3 py-2.5 rounded-xl border font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                <span>🪑 Sandalyeler</span>
+                <span id="badge-sandalye" class="hidden bg-lime-100 text-brand-olive text-[10px] font-mono px-1.5 py-0.5 rounded-full">0</span>
+              </button>
+              <button type="button" onclick="switchCategory('arac')" data-cat="arac" class="cat-tab px-3 py-2.5 rounded-xl border font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                <span>🚗 Araç Koltuk</span>
+                <span id="badge-arac" class="hidden bg-lime-100 text-brand-olive text-[10px] font-mono px-1.5 py-0.5 rounded-full">0</span>
+              </button>
+              <button type="button" onclick="switchCategory('yatak')" data-cat="yatak" class="cat-tab px-3 py-2.5 rounded-xl border font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                <span>🛏️ Yatak & Halı</span>
+                <span id="badge-yatak" class="hidden bg-lime-100 text-brand-olive text-[10px] font-mono px-1.5 py-0.5 rounded-full">0</span>
+              </button>
+            </div>
+
+            <div id="calc-items-grid" class="grid sm:grid-cols-2 gap-3">
               <!-- Populated by JS -->
             </div>
           </div>
 
-          <!-- Step 2: Stain / Cleaning Intensity + Location / Distance Calculator -->
+          <!-- Step 2: Fabric Type, Dirt Level & Extra Care + Location -->
           <div class="grid md:grid-cols-2 gap-5">
-            <!-- Dirt Level -->
-            <div class="bg-white rounded-card p-6 border border-slate-200 shadow-sm">
-              <h3 class="font-heading font-bold text-sm text-brand-dark flex items-center gap-2 mb-3.5">
-                <span class="w-6 h-6 rounded-full bg-brand-olive text-white text-xs font-mono flex items-center justify-center">2</span>
-                Kirlilik & Leke Durumu
-              </h3>
-              <div class="space-y-2.5">
-                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
-                  <input type="radio" name="stain-level" value="1" checked onchange="recalculate()" class="mt-1 accent-lime-700" />
-                  <div>
-                    <span class="block font-heading font-bold text-xs text-brand-dark">Standart Derin Hijyen (Dahil)</span>
-                    <span class="block text-[11px] text-slate-500">Günlük kullanım kiri, toz, akar ve hafif lekeler</span>
-                  </div>
-                </label>
-                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
-                  <input type="radio" name="stain-level" value="1.2" onchange="recalculate()" class="mt-1 accent-lime-700" />
-                  <div>
-                    <span class="block font-heading font-bold text-xs text-brand-dark">Yoğun Leke / Koku / Evcil Hayvan (+%20)</span>
-                    <span class="block text-[11px] text-slate-500">Eski kahve/yağ lekeleri, sigara kokusu veya kedi/köpek tüyü-kokusu için çift enzim uygulaması</span>
-                  </div>
-                </label>
+            <!-- Fabric & Care Options -->
+            <div class="bg-white rounded-card p-6 border border-slate-200 shadow-sm space-y-4">
+              <div>
+                <h3 class="font-heading font-bold text-sm text-brand-dark flex items-center gap-2 mb-3">
+                  <span class="w-6 h-6 rounded-full bg-brand-olive text-white text-xs font-mono flex items-center justify-center">2</span>
+                  Kumaş Türü & Kirlilik Durumu
+                </h3>
+                <label for="fabric-type" class="block text-[11px] font-mono text-slate-400 uppercase mb-1">Kumaş Türü:</label>
+                <select id="fabric-type" onchange="recalculate()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-body text-sm focus:outline-none focus:border-brand-olive mb-3">
+                  <option value="1" data-label="Standart Kumaş (Keten / Tay Tüyü / Dokuma)">Standart Kumaş (Keten / Tay Tüyü / Dokuma)</option>
+                  <option value="1" data-label="Açık Renk (Beyaz / Krem / Bej — Özel Şampuan Dahil)">Açık Renk (Beyaz / Krem / Bej — Özel Şampuan)</option>
+                  <option value="1.15" data-label="Hassas Kadife / Nubuk / Özel Doku (+%15)">Hassas Kadife / Nubuk / İpek Karışımlı (+%15)</option>
+                </select>
+
+                <div class="space-y-2">
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                    <input type="radio" name="stain-level" value="1" checked onchange="recalculate()" class="mt-1 accent-lime-700" />
+                    <div>
+                      <span class="block font-heading font-bold text-xs text-brand-dark">Standart Derin Hijyen (Dahil)</span>
+                      <span class="block text-[11px] text-slate-500">Günlük kir, toz, akar ve hafif lekeler</span>
+                    </div>
+                  </label>
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+                    <input type="radio" name="stain-level" value="1.2" onchange="recalculate()" class="mt-1 accent-lime-700" />
+                    <div>
+                      <span class="block font-heading font-bold text-xs text-brand-dark">Yoğun Leke / Çift Enzim Bakımı (+%20)</span>
+                      <span class="block text-[11px] text-slate-500">İnatçı çay, kahve, yağ ve eski lekeler</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Optional Add-ons -->
+              <div class="pt-3 border-t border-slate-100">
+                <p class="text-[11px] font-mono text-slate-400 uppercase mb-2">Ek Bakım Tercihleri (İsteğe Bağlı):</p>
+                <div class="space-y-2">
+                  <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs">
+                    <span class="flex items-center gap-2 font-medium text-brand-dark">
+                      <input type="checkbox" id="extra-pet" value="350" onchange="recalculate()" class="accent-lime-700" />
+                      Evcil Hayvan Tüy & Koku Giderme
+                    </span>
+                    <span class="font-mono font-bold text-brand-olive">+350 TL</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50 text-xs">
+                    <span class="flex items-center gap-2 font-medium text-brand-dark">
+                      <input type="checkbox" id="extra-disinfect" value="300" onchange="recalculate()" class="accent-lime-700" />
+                      Ekstra Antibakteriyel Dezenfeksiyon
+                    </span>
+                    <span class="font-mono font-bold text-brand-olive">+300 TL</span>
+                  </label>
+                </div>
               </div>
             </div>
 
@@ -421,9 +483,17 @@
                 <span>Min. Mobil Servis Çıkış Tamamlama</span>
                 <span id="sum-min-diff" class="font-mono font-bold">+0 TL</span>
               </div>
+              <div id="row-fabric-fee" class="hidden flex items-center justify-between text-slate-600">
+                <span>Hassas Kumaş Bakımı (+%15)</span>
+                <span id="sum-fabric" class="font-mono font-semibold text-brand-olive">+0 TL</span>
+              </div>
               <div id="row-stain-fee" class="hidden flex items-center justify-between text-slate-600">
                 <span>Yoğun Leke / Çift Enzim (+%20)</span>
                 <span id="sum-stain" class="font-mono font-semibold text-brand-olive">+0 TL</span>
+              </div>
+              <div id="row-extras-fee" class="hidden flex items-center justify-between text-slate-600">
+                <span>Ek Bakım Tercihleri</span>
+                <span id="sum-extras" class="font-mono font-semibold text-brand-olive">+0 TL</span>
               </div>
               <div class="flex items-center justify-between text-slate-600">
                 <span>Yol / Mobil Servis (<span id="sum-km">3</span> km)</span>
@@ -813,40 +883,96 @@
     const FEE_PER_EXTRA_KM = 25;
     const MIN_SERVICE_ORDER = 1000;
 
-    // Premium-quality market-researched catalog (Kocaeli / Gebze 2026)
+    // Detailed 4-category catalog (Kocaeli / Gebze 2026 Premium Quality Pricing)
     const CATALOG = [
-      { id: 'koltuk_takimi', name: '3+3+1+1 Koltuk Takımı', desc: 'Tam takım derin vakumlu yıkama', price: 2400, img: 'gorsel-ev-koltuk.jpg', qty: 1 },
-      { id: 'l_koltuk', name: 'L / Köşe Koltuk Takımı', desc: 'Minderler dahil komple yıkama', price: 2000, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
-      { id: 'chester_takim', name: 'Chester / Özel Kumaş Takım', desc: 'Düğmeli & hassas kumaş işçiliği', price: 3200, img: 'gorsel-gercek-fark.jpg', qty: 0 },
-      { id: 'binek_arac', name: 'Binek Araç (5 Koltuk)', desc: 'Kapınızda oto koltuk + koku giderme', price: 2000, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
-      { id: 'suv_ticari', name: 'SUV / Ticari Araç Koltuk', desc: 'Geniş araç & kapı döşemeleri', price: 2600, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
-      { id: 'cift_yatak', name: 'Çift Kişilik Yatak', desc: 'Çift yüz antibakteriyel & akar çekimi', price: 1100, img: 'gorsel-yatak-yikama.jpg', qty: 0 },
-      { id: 'tek_yatak', name: 'Tek Kişilik Yatak', desc: 'Derin vakum & sarı leke bakımı', price: 650, img: 'gorsel-yatak-yikama.jpg', qty: 0 },
-      { id: 'berjer_cekyat', name: 'Tekli Berjer / Çekyat', desc: 'Tüylendirmeyen yumuşak fırçalama', price: 550, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
-      { id: 'sandalye', name: 'Yemek Sandalyesi (Adet)', desc: 'Kumaş oturum & sırt yıkama', price: 180, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
-      { id: 'kafe_sandalye', name: 'Kafe / Ofis Koltuğu (Adet)', desc: 'Esnafa özel toplu derin yıkama', price: 220, img: 'gorsel-kafe-ofis.jpg', qty: 0 },
+      // 1. EV KOLTUKLARI
+      { id: 'koltuk_takimi', cat: 'koltuk', name: '3+3+1+1 Koltuk Takımı', desc: 'Tam takım derin vakumlu yıkama', price: 2400, img: 'gorsel-ev-koltuk.jpg', qty: 1 },
+      { id: 'koltuk_3211', cat: 'koltuk', name: '3+2+1+1 Koltuk Takımı', desc: 'Orta boy komple oturma grubu', price: 2200, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
+      { id: 'l_koltuk', cat: 'koltuk', name: 'L / Köşe Koltuk (Standart)', desc: 'Minderler dahil komple yıkama', price: 2000, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
+      { id: 'u_koltuk', cat: 'koltuk', name: 'Büyük / U Köşe Koltuk', desc: 'Geniş modüler köşe takımı', price: 2800, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
+      { id: 'chester_takim', cat: 'koltuk', name: 'Chester / Avangard Takım', desc: 'Düğmeli & hassas kumaş işçiliği', price: 3200, img: 'gorsel-gercek-fark.jpg', qty: 0 },
+      { id: 'uclu_kanepe', cat: 'koltuk', name: 'Üçlü Kanepe / Çekyat', desc: 'Tek parça 3 kişilik kanepe', price: 850, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
+      { id: 'ikili_kanepe', cat: 'koltuk', name: 'İkili Kanepe (Tek Parça)', desc: 'Tek parça 2 kişilik koltuk', price: 650, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
+      { id: 'berjer_cekyat', cat: 'koltuk', name: 'Tekli Berjer / Dinlenme', desc: 'Tüylendirmeyen yumuşak fırça', price: 500, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
+      { id: 'puf_bench', cat: 'koltuk', name: 'Puf / Ayak Uzatma Pufu', desc: 'Kumaş puf & bench yıkama', price: 250, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
+      { id: 'kirlent', cat: 'koltuk', name: 'Ekstra Kırlent / Yastık', desc: 'Koltuk yastığı (adet)', price: 100, img: 'gorsel-ev-koltuk.jpg', qty: 0 },
+
+      // 2. SANDALYELER & KAFE / OFİS
+      { id: 'sandalye_oturum', cat: 'sandalye', name: 'Yemek Sandalyesi (Oturum)', desc: 'Sadece kumaş oturum kısmı', price: 140, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
+      { id: 'sandalye_tam', cat: 'sandalye', name: 'Yemek Sandalyesi (Tam Kumaş)', desc: 'Oturum + sırt komple yıkama', price: 190, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
+      { id: 'sandalye_kollu', cat: 'sandalye', name: 'Kollu Salon Sandalyesi', desc: 'Büyük kollu yemek sandalyesi', price: 240, img: 'gorsel-sandalye-berjer.jpg', qty: 0 },
+      { id: 'bar_sandalye', cat: 'sandalye', name: 'Bar Sandalyesi (Kumaş)', desc: 'Yüksek kumaş bar sandalyesi', price: 180, img: 'gorsel-kafe-ofis.jpg', qty: 0 },
+      { id: 'ofis_sandalye', cat: 'sandalye', name: 'Ofis Çalışma Sandalyesi', desc: 'Fileli / kumaş ofis koltuğu', price: 250, img: 'gorsel-kafe-ofis.jpg', qty: 0 },
+      { id: 'makam_koltugu', cat: 'sandalye', name: 'Makam / Yönetici Koltuğu', desc: 'Büyük boy yönetici koltuğu', price: 450, img: 'gorsel-kafe-ofis.jpg', qty: 0 },
+      { id: 'kafe_loca', cat: 'sandalye', name: 'Kafe Loca / Sedir (Metre)', desc: 'Restoran/kafe sedir (1 metre)', price: 400, img: 'gorsel-kafe-ofis.jpg', qty: 0 },
+      { id: 'kafe_sandalye', cat: 'sandalye', name: 'Kafe Sandalyesi (Toplu)', desc: 'Esnaf toplu sandalye (adet)', price: 170, img: 'gorsel-kafe-ofis.jpg', qty: 0 },
+
+      // 3. ARAÇ KOLTUKLARI
+      { id: 'binek_arac', cat: 'arac', name: 'Binek Araç (5 Koltuk)', desc: 'Kapınızda oto koltuk + koku giderme', price: 2000, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
+      { id: 'binek_detay', cat: 'arac', name: 'Binek Araç Detaylı Paket', desc: '5 Koltuk + kapı döşeme + taban halısı', price: 2900, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
+      { id: 'suv_ticari', cat: 'arac', name: 'SUV / 7 Kişilik Araç', desc: 'Geniş aile / 3 sıra koltuk', price: 2600, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
+      { id: 'hafif_ticari', cat: 'arac', name: 'Hafif Ticari Araç', desc: 'Doblo, Courier, Caddy vb.', price: 2200, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
+      { id: 'minibus_koltuk', cat: 'arac', name: 'Minibüs / Servis (Koltuk Başı)', desc: 'Toplu servis aracı (adet)', price: 250, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
+      { id: 'bebek_oto', cat: 'arac', name: 'Bebek Oto Koltuğu / Puset', desc: 'Bebek dostu antibakteriyel yıkama', price: 450, img: 'gorsel-arac-koltuk.jpg', qty: 0 },
+
+      // 4. YATAK, BAZA & YERİNDE HALI
+      { id: 'cift_yatak_tek', cat: 'yatak', name: 'Çift Kişilik Yatak (Tek Yüz)', desc: 'Üst yüzey derin vakum & leke', price: 850, img: 'gorsel-yatak-yikama.jpg', qty: 0 },
+      { id: 'cift_yatak', cat: 'yatak', name: 'Çift Kişilik Yatak (Çift Yüz)', desc: 'İki yüz + toz akarı temizliği', price: 1250, img: 'gorsel-yatak-yikama.jpg', qty: 0 },
+      { id: 'tek_yatak_tek', cat: 'yatak', name: 'Tek Kişilik Yatak (Tek Yüz)', desc: 'Üst yüzey derin hijyen', price: 550, img: 'gorsel-yatak-yikama.jpg', qty: 0 },
+      { id: 'tek_yatak', cat: 'yatak', name: 'Tek Kişilik Yatak (Çift Yüz)', desc: 'İki yüz + sarı leke bakımı', price: 800, img: 'gorsel-yatak-yikama.jpg', qty: 0 },
+      { id: 'baza_baslik', cat: 'yatak', name: 'Kumaş Baza Başlığı & Kenarı', desc: 'Yatak başlığı derin yıkama', price: 500, img: 'gorsel-yatak-yikama.jpg', qty: 0 },
+      { id: 'yerinde_hali', cat: 'yatak', name: 'Yerinde Halı Yıkama (m²)', desc: 'Kaldırmadan yerinde vakum (m²)', price: 150, img: 'gorsel-gercek-fark.jpg', qty: 0 },
     ];
 
+    let activeCategory = 'koltuk';
     let distanceKm = 3;
     let locationLabel = 'Gebze Merkez';
-    let gpsCoords = null; // { lat, lng } if user shared GPS
+    let gpsCoords = null;
     let uploadedPhotoCount = 0;
 
     function formatTL(val) {
       return Number(val).toLocaleString('tr-TR') + ' TL';
     }
 
+    function switchCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('active-tab');
+        } else {
+          btn.classList.remove('active-tab');
+        }
+      });
+      renderCatalog();
+    }
+
+    function updateCategoryBadges() {
+      ['koltuk', 'sandalye', 'arac', 'yatak'].forEach(cat => {
+        const count = CATALOG.filter(x => x.cat === cat).reduce((sum, x) => sum + x.qty, 0);
+        const badge = document.getElementById('badge-' + cat);
+        if (!badge) return;
+        if (count > 0) {
+          badge.textContent = count;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      });
+    }
+
     function renderCatalog() {
       const grid = document.getElementById('calc-items-grid');
       grid.innerHTML = '';
-      CATALOG.forEach(item => {
+      const filtered = CATALOG.filter(item => item.cat === activeCategory);
+
+      filtered.forEach(item => {
         const activeClass = item.qty > 0 ? 'active-item' : '';
         const card = document.createElement('div');
         card.className = `calc-card border border-slate-200 rounded-2xl p-3 flex items-center gap-3 transition-all ${activeClass}`;
         card.innerHTML = `
-          <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-slate-100" />
+          <img src="${item.img}" alt="${item.name}" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover shrink-0 border border-slate-100" />
           <div class="flex-1 min-w-0">
-            <p class="font-heading font-bold text-xs sm:text-sm text-brand-dark leading-tight truncate">${item.name}</p>
+            <p class="font-heading font-bold text-xs sm:text-sm text-brand-dark leading-tight">${item.name}</p>
             <p class="text-[11px] text-slate-500 truncate mt-0.5">${item.desc}</p>
             <p class="font-mono font-bold text-xs text-brand-olive mt-1">${formatTL(item.price)}</p>
           </div>
@@ -858,6 +984,7 @@
         `;
         grid.appendChild(card);
       });
+      updateCategoryBadges();
       recalculate();
     }
 
@@ -870,15 +997,17 @@
 
     function quickAddFromCard(id) {
       const item = CATALOG.find(x => x.id === id);
-      if (item && item.qty === 0) {
-        item.qty = 1;
-        renderCatalog();
-      }
+      if (!item) return;
+      if (item.qty === 0) item.qty = 1;
+      switchCategory(item.cat);
     }
 
     function resetCalculator() {
       CATALOG.forEach(x => x.qty = 0);
+      document.getElementById('fabric-type').selectedIndex = 0;
       document.querySelector('input[name="stain-level"][value="1"]').checked = true;
+      document.getElementById('extra-pet').checked = false;
+      document.getElementById('extra-disinfect').checked = false;
       renderCatalog();
     }
 
@@ -894,7 +1023,7 @@
       const dLon = (lon2 - lon1) * Math.PI / 180;
       const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLon/2)**2;
       const airKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return Math.max(1, Math.round(airKm * 1.28)); // Realistic driving distance factor
+      return Math.max(1, Math.round(airKm * 1.28));
     }
 
     function detectCustomerLocation() {
@@ -939,56 +1068,97 @@
       recalculate();
     }
 
-    function recalculate() {
+    function computeTotals() {
       const selected = CATALOG.filter(x => x.qty > 0);
-      const summaryEl = document.getElementById('summary-lines');
-      const multiplier = parseFloat(document.querySelector('input[name="stain-level"]:checked')?.value || '1');
+      const rawSubtotal = selected.reduce((acc, x) => acc + (x.qty * x.price), 0);
+      const effectiveBase = selected.length > 0 ? Math.max(rawSubtotal, MIN_SERVICE_ORDER) : 0;
+      const minDiff = effectiveBase - rawSubtotal;
 
-      if (selected.length === 0) {
-        summaryEl.innerHTML = '<p class="text-xs text-slate-400 italic">Henüz bir hizmet seçmediniz. Soldaki kartlardan + tuşuna basın.</p>';
+      const fabricSel = document.getElementById('fabric-type');
+      const fabricMult = parseFloat(fabricSel.value || '1');
+      const fabricLabel = fabricSel.options[fabricSel.selectedIndex].dataset.label;
+      const fabricExtra = Math.round(effectiveBase * (fabricMult - 1));
+
+      const stainMult = parseFloat(document.querySelector('input[name="stain-level"]:checked')?.value || '1');
+      const stainExtra = Math.round(effectiveBase * (stainMult - 1));
+
+      const extrasList = [];
+      let extrasTotal = 0;
+      if (document.getElementById('extra-pet').checked) {
+        extrasTotal += 350;
+        extrasList.push('Evcil Hayvan Tüy & Koku Giderme (+350 TL)');
+      }
+      if (document.getElementById('extra-disinfect').checked) {
+        extrasTotal += 300;
+        extrasList.push('Ekstra Antibakteriyel Dezenfeksiyon (+300 TL)');
+      }
+
+      const travelFee = computeTravelFee(distanceKm);
+      const grandTotal = selected.length > 0 ? (effectiveBase + fabricExtra + stainExtra + extrasTotal + travelFee) : 0;
+
+      return {
+        selected, rawSubtotal, minDiff, fabricMult, fabricLabel, fabricExtra,
+        stainMult, stainExtra, extrasTotal, extrasList, travelFee, grandTotal
+      };
+    }
+
+    function recalculate() {
+      const t = computeTotals();
+      const summaryEl = document.getElementById('summary-lines');
+
+      if (t.selected.length === 0) {
+        summaryEl.innerHTML = '<p class="text-xs text-slate-400 italic">Henüz bir hizmet seçmediniz. Soldaki sekmelerden koltuk veya sandalye ekleyin.</p>';
         document.getElementById('sum-subtotal').textContent = '0 TL';
         document.getElementById('row-min-fee').classList.add('hidden');
+        document.getElementById('row-fabric-fee').classList.add('hidden');
         document.getElementById('row-stain-fee').classList.add('hidden');
+        document.getElementById('row-extras-fee').classList.add('hidden');
         document.getElementById('sum-km').textContent = distanceKm;
-        const tf = computeTravelFee(distanceKm);
-        document.getElementById('sum-travel').textContent = tf === 0 ? 'Ücretsiz (0 TL)' : '+' + formatTL(tf);
+        document.getElementById('sum-travel').textContent = t.travelFee === 0 ? 'Ücretsiz (0 TL)' : '+' + formatTL(t.travelFee);
         document.getElementById('sum-total').textContent = '0 TL';
         return;
       }
 
-      summaryEl.innerHTML = selected.map(x => `
-        <div class="flex items-center justify-between text-xs">
+      summaryEl.innerHTML = t.selected.map(x => `
+        <div class="flex items-center justify-between text-xs gap-2">
           <span class="text-slate-700 font-medium">${x.qty} × ${x.name}</span>
-          <span class="font-mono font-bold text-brand-dark">${formatTL(x.qty * x.price)}</span>
+          <span class="font-mono font-bold text-brand-dark shrink-0">${formatTL(x.qty * x.price)}</span>
         </div>
       `).join('');
 
-      const rawSubtotal = selected.reduce((acc, x) => acc + (x.qty * x.price), 0);
-      const effectiveBase = Math.max(rawSubtotal, MIN_SERVICE_ORDER);
-      const minDiff = effectiveBase - rawSubtotal;
-      const stainExtra = Math.round(effectiveBase * (multiplier - 1));
-      const travelFee = computeTravelFee(distanceKm);
-      const grandTotal = effectiveBase + stainExtra + travelFee;
+      document.getElementById('sum-subtotal').textContent = formatTL(t.rawSubtotal);
 
-      document.getElementById('sum-subtotal').textContent = formatTL(rawSubtotal);
-
-      if (minDiff > 0) {
+      if (t.minDiff > 0) {
         document.getElementById('row-min-fee').classList.remove('hidden');
-        document.getElementById('sum-min-diff').textContent = '+' + formatTL(minDiff);
+        document.getElementById('sum-min-diff').textContent = '+' + formatTL(t.minDiff);
       } else {
         document.getElementById('row-min-fee').classList.add('hidden');
       }
 
-      if (stainExtra > 0) {
+      if (t.fabricExtra > 0) {
+        document.getElementById('row-fabric-fee').classList.remove('hidden');
+        document.getElementById('sum-fabric').textContent = '+' + formatTL(t.fabricExtra);
+      } else {
+        document.getElementById('row-fabric-fee').classList.add('hidden');
+      }
+
+      if (t.stainExtra > 0) {
         document.getElementById('row-stain-fee').classList.remove('hidden');
-        document.getElementById('sum-stain').textContent = '+' + formatTL(stainExtra);
+        document.getElementById('sum-stain').textContent = '+' + formatTL(t.stainExtra);
       } else {
         document.getElementById('row-stain-fee').classList.add('hidden');
       }
 
+      if (t.extrasTotal > 0) {
+        document.getElementById('row-extras-fee').classList.remove('hidden');
+        document.getElementById('sum-extras').textContent = '+' + formatTL(t.extrasTotal);
+      } else {
+        document.getElementById('row-extras-fee').classList.add('hidden');
+      }
+
       document.getElementById('sum-km').textContent = distanceKm;
-      document.getElementById('sum-travel').textContent = travelFee === 0 ? 'Ücretsiz (0 TL)' : '+' + formatTL(travelFee);
-      document.getElementById('sum-total').textContent = formatTL(grandTotal);
+      document.getElementById('sum-travel').textContent = t.travelFee === 0 ? 'Ücretsiz (0 TL)' : '+' + formatTL(t.travelFee);
+      document.getElementById('sum-total').textContent = formatTL(t.grandTotal);
     }
 
     function previewCustomerPhotos(event) {
@@ -1014,30 +1184,29 @@
     }
 
     function sendCalculatedWhatsApp(phone, masterName) {
-      const selected = CATALOG.filter(x => x.qty > 0);
-      if (selected.length === 0) {
+      const t = computeTotals();
+      if (t.selected.length === 0) {
         alert('Lütfen önce en az bir yıkama hizmeti seçin (+ butonuna basın).');
         return;
       }
 
-      const multiplier = parseFloat(document.querySelector('input[name="stain-level"]:checked')?.value || '1');
-      const rawSubtotal = selected.reduce((acc, x) => acc + (x.qty * x.price), 0);
-      const effectiveBase = Math.max(rawSubtotal, MIN_SERVICE_ORDER);
-      const stainExtra = Math.round(effectiveBase * (multiplier - 1));
-      const travelFee = computeTravelFee(distanceKm);
-      const grandTotal = effectiveBase + stainExtra + travelFee;
-
       const name = document.getElementById('cust-name').value.trim() || 'Müşteri';
       const note = document.getElementById('cust-note').value.trim();
 
-      let lines = selected.map(x => `• ${x.qty} adet ${x.name} (${formatTL(x.qty * x.price)})`).join('\n');
-      let msg = `Merhaba ${masterName} (ZEYTİN Koltuk Yıkama),\nWeb sitenizden fiyat hesapladım:\n\n` +
-                `*Seçilen Hizmetler:*\n${lines}\n` +
-                `*Kirlilik Seviyesi:* ${multiplier > 1 ? 'Yoğun Leke / Çift Enzim (+%20)' : 'Standart Derin Hijyen'}\n` +
-                `*Konum / Bölge:* ${locationLabel}\n` +
-                `*Yol / Mobil Servis (~${distanceKm} km):* ${travelFee === 0 ? 'Ücretsiz (0 TL)' : formatTL(travelFee)}\n` +
-                `*Tahmini Toplam:* ${formatTL(grandTotal)}\n` +
-                `*İsim:* ${name}\n`;
+      let lines = t.selected.map(x => `• ${x.qty} adet ${x.name} (${formatTL(x.qty * x.price)})`).join('\n');
+      let msg = `Merhaba ${masterName} (ZEYTİN Koltuk Yıkama),\nWeb sitenizden detaylı fiyat hesapladım:\n\n` +
+                `*Seçilen Ürünler:*\n${lines}\n` +
+                `*Kumaş Türü:* ${t.fabricLabel}\n` +
+                `*Kirlilik:* ${t.stainMult > 1 ? 'Yoğun Leke / Çift Enzim (+%20)' : 'Standart Derin Hijyen'}\n`;
+
+      if (t.extrasList.length > 0) {
+        msg += `*Ek Bakımlar:* ${t.extrasList.join(', ')}\n`;
+      }
+
+      msg += `*Konum / Bölge:* ${locationLabel}\n` +
+             `*Yol / Mobil Servis (~${distanceKm} km):* ${t.travelFee === 0 ? 'Ücretsiz (0 TL)' : formatTL(t.travelFee)}\n` +
+             `*Tahmini Toplam:* ${formatTL(t.grandTotal)}\n` +
+             `*İsim:* ${name}\n`;
 
       if (gpsCoords) {
         msg += `*Konum Linki:* https://maps.google.com/?q=${gpsCoords.lat.toFixed(5)},${gpsCoords.lng.toFixed(5)}\n`;
